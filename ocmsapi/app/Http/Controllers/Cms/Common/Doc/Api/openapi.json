@@ -1,0 +1,3872 @@
+{
+    "openapi": "3.1.2",
+    "info": {
+        "title": "\u5f00\u6e90 CMS API \u6587\u6863",
+        "version": "1.0.0",
+        "description": "\u5f00\u6e90 CMS \u7cfb\u7edf API\uff1a\u8986\u76d6\u7cfb\u7edf\u521d\u59cb\u5316\u3001\u5185\u5bb9\u5206\u7c7b\u3001\u56fe\u7247\u538b\u7f29\u914d\u7f6e\u3001\u5546\u54c1\u4e0e SKU\u3001\u6838\u5fc3\u7528\u6237\u4e0e\u7b2c\u4e09\u65b9\u767b\u5165\u3001\u8d2d\u7269\u8f66\u4e0e\u8ba2\u5355\u3001\u8fd0\u8d39\u914d\u9001\u89c4\u5219\u3001\u7cfb\u7edf\u914d\u7f6e\u4e0e\u7ad9\u957f\u8054\u7edc\u65b9\u5f0f\u7b49\u6a21\u5757\u7684\u6807\u51c6 CRUD \u63a5\u53e3\uff0c\u5f53\u524d\u63a5\u53e3\u5747\u4e3a\u516c\u5f00\u8bbf\u95ee\uff0c\u65e0\u9700\u8ba4\u8bc1\u3002"
+    },
+    "servers": [
+        {
+            "url": "http://localhost:8000/api"
+        }
+    ],
+    "paths": {
+        "/trade/shipping-rules": {
+            "get": {
+                "operationId": "cms.trade.trade.index_69",
+                "description": "\u652f\u6301\u5173\u952e\u5b57\u641c\u7d22\uff08name \u5b57\u6bb5\uff09\u3001\u5404\u5b57\u6bb5\u7cbe\u786e\u7b5b\u9009\u3001\u6392\u5e8f\u4e0e\u5206\u9875\uff08per_page\uff09\u3002",
+                "summary": "\u83b7\u53d6\u8fd0\u8d39\u914d\u9001\u89c4\u5219\u3001\u8d2d\u7269\u8f66\u3001\u8ba2\u5355\u4e0e\u8ba2\u5355\u660e\u7ec6\u7684\u5206\u9875\u5217\u8868\u3002",
+                "tags": [
+                    "\u4ea4\u6613\u6a21\u5757"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "`LengthAwarePaginator`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LengthAwarePaginator"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "operationId": "cms.trade.trade.store_70",
+                "summary": "\u65b0\u589e\u4e00\u6761\u4ea4\u6613\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u4ea4\u6613\u6a21\u5757"
+                ],
+                "responses": {
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/trade/shipping-rules/{id}": {
+            "get": {
+                "operationId": "cms.trade.trade.show_71",
+                "summary": "\u6309\u4e3b\u952e ID \u67e5\u8be2\u4ea4\u6613\u6a21\u5757\u8be6\u60c5\u3002",
+                "tags": [
+                    "\u4ea4\u6613\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "operationId": "cms.trade.trade.update_72",
+                "summary": "\u6309\u4e3b\u952e ID \u66f4\u65b0\u4ea4\u6613\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u4ea4\u6613\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "operationId": "cms.trade.trade.update_73",
+                "summary": "\u6309\u4e3b\u952e ID \u66f4\u65b0\u4ea4\u6613\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u4ea4\u6613\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "cms.trade.trade.destroy_74",
+                "summary": "\u6309\u4e3b\u952e ID \u5220\u9664\u4ea4\u6613\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u4ea4\u6613\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/trade/carts": {
+            "get": {
+                "operationId": "cms.trade.trade.index_75",
+                "description": "\u652f\u6301\u5173\u952e\u5b57\u641c\u7d22\uff08name \u5b57\u6bb5\uff09\u3001\u5404\u5b57\u6bb5\u7cbe\u786e\u7b5b\u9009\u3001\u6392\u5e8f\u4e0e\u5206\u9875\uff08per_page\uff09\u3002",
+                "summary": "\u83b7\u53d6\u8fd0\u8d39\u914d\u9001\u89c4\u5219\u3001\u8d2d\u7269\u8f66\u3001\u8ba2\u5355\u4e0e\u8ba2\u5355\u660e\u7ec6\u7684\u5206\u9875\u5217\u8868\u3002",
+                "tags": [
+                    "\u4ea4\u6613\u6a21\u5757"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "`LengthAwarePaginator`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LengthAwarePaginator"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "operationId": "cms.trade.trade.store_76",
+                "summary": "\u65b0\u589e\u4e00\u6761\u4ea4\u6613\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u4ea4\u6613\u6a21\u5757"
+                ],
+                "responses": {
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/trade/carts/{id}": {
+            "get": {
+                "operationId": "cms.trade.trade.show_77",
+                "summary": "\u6309\u4e3b\u952e ID \u67e5\u8be2\u4ea4\u6613\u6a21\u5757\u8be6\u60c5\u3002",
+                "tags": [
+                    "\u4ea4\u6613\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "operationId": "cms.trade.trade.update_78",
+                "summary": "\u6309\u4e3b\u952e ID \u66f4\u65b0\u4ea4\u6613\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u4ea4\u6613\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "operationId": "cms.trade.trade.update_79",
+                "summary": "\u6309\u4e3b\u952e ID \u66f4\u65b0\u4ea4\u6613\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u4ea4\u6613\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "cms.trade.trade.destroy_80",
+                "summary": "\u6309\u4e3b\u952e ID \u5220\u9664\u4ea4\u6613\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u4ea4\u6613\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/trade/orders": {
+            "get": {
+                "operationId": "cms.trade.trade.index_81",
+                "description": "\u652f\u6301\u5173\u952e\u5b57\u641c\u7d22\uff08name \u5b57\u6bb5\uff09\u3001\u5404\u5b57\u6bb5\u7cbe\u786e\u7b5b\u9009\u3001\u6392\u5e8f\u4e0e\u5206\u9875\uff08per_page\uff09\u3002",
+                "summary": "\u83b7\u53d6\u8fd0\u8d39\u914d\u9001\u89c4\u5219\u3001\u8d2d\u7269\u8f66\u3001\u8ba2\u5355\u4e0e\u8ba2\u5355\u660e\u7ec6\u7684\u5206\u9875\u5217\u8868\u3002",
+                "tags": [
+                    "\u4ea4\u6613\u6a21\u5757"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "`LengthAwarePaginator`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LengthAwarePaginator"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "operationId": "cms.trade.trade.store_82",
+                "summary": "\u65b0\u589e\u4e00\u6761\u4ea4\u6613\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u4ea4\u6613\u6a21\u5757"
+                ],
+                "responses": {
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/trade/orders/{id}": {
+            "get": {
+                "operationId": "cms.trade.trade.show_83",
+                "summary": "\u6309\u4e3b\u952e ID \u67e5\u8be2\u4ea4\u6613\u6a21\u5757\u8be6\u60c5\u3002",
+                "tags": [
+                    "\u4ea4\u6613\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "operationId": "cms.trade.trade.update_84",
+                "summary": "\u6309\u4e3b\u952e ID \u66f4\u65b0\u4ea4\u6613\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u4ea4\u6613\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "operationId": "cms.trade.trade.update_85",
+                "summary": "\u6309\u4e3b\u952e ID \u66f4\u65b0\u4ea4\u6613\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u4ea4\u6613\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "cms.trade.trade.destroy_86",
+                "summary": "\u6309\u4e3b\u952e ID \u5220\u9664\u4ea4\u6613\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u4ea4\u6613\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/trade/order-items": {
+            "get": {
+                "operationId": "cms.trade.trade.index_87",
+                "description": "\u652f\u6301\u5173\u952e\u5b57\u641c\u7d22\uff08name \u5b57\u6bb5\uff09\u3001\u5404\u5b57\u6bb5\u7cbe\u786e\u7b5b\u9009\u3001\u6392\u5e8f\u4e0e\u5206\u9875\uff08per_page\uff09\u3002",
+                "summary": "\u83b7\u53d6\u8fd0\u8d39\u914d\u9001\u89c4\u5219\u3001\u8d2d\u7269\u8f66\u3001\u8ba2\u5355\u4e0e\u8ba2\u5355\u660e\u7ec6\u7684\u5206\u9875\u5217\u8868\u3002",
+                "tags": [
+                    "\u4ea4\u6613\u6a21\u5757"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "`LengthAwarePaginator`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LengthAwarePaginator"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "operationId": "cms.trade.trade.store_88",
+                "summary": "\u65b0\u589e\u4e00\u6761\u4ea4\u6613\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u4ea4\u6613\u6a21\u5757"
+                ],
+                "responses": {
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/trade/order-items/{id}": {
+            "get": {
+                "operationId": "cms.trade.trade.show_89",
+                "summary": "\u6309\u4e3b\u952e ID \u67e5\u8be2\u4ea4\u6613\u6a21\u5757\u8be6\u60c5\u3002",
+                "tags": [
+                    "\u4ea4\u6613\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "operationId": "cms.trade.trade.update_90",
+                "summary": "\u6309\u4e3b\u952e ID \u66f4\u65b0\u4ea4\u6613\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u4ea4\u6613\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "operationId": "cms.trade.trade.update_91",
+                "summary": "\u6309\u4e3b\u952e ID \u66f4\u65b0\u4ea4\u6613\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u4ea4\u6613\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "cms.trade.trade.destroy_92",
+                "summary": "\u6309\u4e3b\u952e ID \u5220\u9664\u4ea4\u6613\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u4ea4\u6613\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/content/navigation-categories": {
+            "get": {
+                "operationId": "cms.content.content.index_3",
+                "description": "\u652f\u6301\u5173\u952e\u5b57\u641c\u7d22\uff08name \u5b57\u6bb5\uff09\u3001\u5404\u5b57\u6bb5\u7cbe\u786e\u7b5b\u9009\u3001\u6392\u5e8f\u4e0e\u5206\u9875\uff08per_page\uff09\u3002",
+                "summary": "\u83b7\u53d6\u5bfc\u822a\u5206\u7c7b\u3001\u65b0\u95fb\u5206\u7c7b\u3001\u6587\u7ae0\u5206\u7c7b\u4e0e\u56fe\u7247\u65e0\u635f\u538b\u7f29\u914d\u7f6e\u7684\u5206\u9875\u5217\u8868\u3002",
+                "tags": [
+                    "\u5185\u5bb9\u5206\u7c7b\u6a21\u5757"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "`LengthAwarePaginator`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LengthAwarePaginator"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "operationId": "cms.content.content.store_4",
+                "summary": "\u65b0\u589e\u4e00\u6761\u5185\u5bb9\u5206\u7c7b\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u5185\u5bb9\u5206\u7c7b\u6a21\u5757"
+                ],
+                "responses": {
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/content/navigation-categories/{id}": {
+            "get": {
+                "operationId": "cms.content.content.show_5",
+                "summary": "\u6309\u4e3b\u952e ID \u67e5\u8be2\u5185\u5bb9\u5206\u7c7b\u6a21\u5757\u8be6\u60c5\u3002",
+                "tags": [
+                    "\u5185\u5bb9\u5206\u7c7b\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "operationId": "cms.content.content.update_6",
+                "summary": "\u6309\u4e3b\u952e ID \u66f4\u65b0\u5185\u5bb9\u5206\u7c7b\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u5185\u5bb9\u5206\u7c7b\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "operationId": "cms.content.content.update_7",
+                "summary": "\u6309\u4e3b\u952e ID \u66f4\u65b0\u5185\u5bb9\u5206\u7c7b\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u5185\u5bb9\u5206\u7c7b\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "cms.content.content.destroy_8",
+                "summary": "\u6309\u4e3b\u952e ID \u5220\u9664\u5185\u5bb9\u5206\u7c7b\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u5185\u5bb9\u5206\u7c7b\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/content/news-categories": {
+            "get": {
+                "operationId": "cms.content.content.index_9",
+                "description": "\u652f\u6301\u5173\u952e\u5b57\u641c\u7d22\uff08name \u5b57\u6bb5\uff09\u3001\u5404\u5b57\u6bb5\u7cbe\u786e\u7b5b\u9009\u3001\u6392\u5e8f\u4e0e\u5206\u9875\uff08per_page\uff09\u3002",
+                "summary": "\u83b7\u53d6\u5bfc\u822a\u5206\u7c7b\u3001\u65b0\u95fb\u5206\u7c7b\u3001\u6587\u7ae0\u5206\u7c7b\u4e0e\u56fe\u7247\u65e0\u635f\u538b\u7f29\u914d\u7f6e\u7684\u5206\u9875\u5217\u8868\u3002",
+                "tags": [
+                    "\u5185\u5bb9\u5206\u7c7b\u6a21\u5757"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "`LengthAwarePaginator`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LengthAwarePaginator"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "operationId": "cms.content.content.store_10",
+                "summary": "\u65b0\u589e\u4e00\u6761\u5185\u5bb9\u5206\u7c7b\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u5185\u5bb9\u5206\u7c7b\u6a21\u5757"
+                ],
+                "responses": {
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/content/news-categories/{id}": {
+            "get": {
+                "operationId": "cms.content.content.show_11",
+                "summary": "\u6309\u4e3b\u952e ID \u67e5\u8be2\u5185\u5bb9\u5206\u7c7b\u6a21\u5757\u8be6\u60c5\u3002",
+                "tags": [
+                    "\u5185\u5bb9\u5206\u7c7b\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "operationId": "cms.content.content.update_12",
+                "summary": "\u6309\u4e3b\u952e ID \u66f4\u65b0\u5185\u5bb9\u5206\u7c7b\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u5185\u5bb9\u5206\u7c7b\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "operationId": "cms.content.content.update_13",
+                "summary": "\u6309\u4e3b\u952e ID \u66f4\u65b0\u5185\u5bb9\u5206\u7c7b\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u5185\u5bb9\u5206\u7c7b\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "cms.content.content.destroy_14",
+                "summary": "\u6309\u4e3b\u952e ID \u5220\u9664\u5185\u5bb9\u5206\u7c7b\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u5185\u5bb9\u5206\u7c7b\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/content/article-categories": {
+            "get": {
+                "operationId": "cms.content.content.index_15",
+                "description": "\u652f\u6301\u5173\u952e\u5b57\u641c\u7d22\uff08name \u5b57\u6bb5\uff09\u3001\u5404\u5b57\u6bb5\u7cbe\u786e\u7b5b\u9009\u3001\u6392\u5e8f\u4e0e\u5206\u9875\uff08per_page\uff09\u3002",
+                "summary": "\u83b7\u53d6\u5bfc\u822a\u5206\u7c7b\u3001\u65b0\u95fb\u5206\u7c7b\u3001\u6587\u7ae0\u5206\u7c7b\u4e0e\u56fe\u7247\u65e0\u635f\u538b\u7f29\u914d\u7f6e\u7684\u5206\u9875\u5217\u8868\u3002",
+                "tags": [
+                    "\u5185\u5bb9\u5206\u7c7b\u6a21\u5757"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "`LengthAwarePaginator`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LengthAwarePaginator"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "operationId": "cms.content.content.store_16",
+                "summary": "\u65b0\u589e\u4e00\u6761\u5185\u5bb9\u5206\u7c7b\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u5185\u5bb9\u5206\u7c7b\u6a21\u5757"
+                ],
+                "responses": {
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/content/article-categories/{id}": {
+            "get": {
+                "operationId": "cms.content.content.show_17",
+                "summary": "\u6309\u4e3b\u952e ID \u67e5\u8be2\u5185\u5bb9\u5206\u7c7b\u6a21\u5757\u8be6\u60c5\u3002",
+                "tags": [
+                    "\u5185\u5bb9\u5206\u7c7b\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "operationId": "cms.content.content.update_18",
+                "summary": "\u6309\u4e3b\u952e ID \u66f4\u65b0\u5185\u5bb9\u5206\u7c7b\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u5185\u5bb9\u5206\u7c7b\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "operationId": "cms.content.content.update_19",
+                "summary": "\u6309\u4e3b\u952e ID \u66f4\u65b0\u5185\u5bb9\u5206\u7c7b\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u5185\u5bb9\u5206\u7c7b\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "cms.content.content.destroy_20",
+                "summary": "\u6309\u4e3b\u952e ID \u5220\u9664\u5185\u5bb9\u5206\u7c7b\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u5185\u5bb9\u5206\u7c7b\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/content/image-compress-configs": {
+            "get": {
+                "operationId": "cms.content.content.index_21",
+                "description": "\u652f\u6301\u5173\u952e\u5b57\u641c\u7d22\uff08name \u5b57\u6bb5\uff09\u3001\u5404\u5b57\u6bb5\u7cbe\u786e\u7b5b\u9009\u3001\u6392\u5e8f\u4e0e\u5206\u9875\uff08per_page\uff09\u3002",
+                "summary": "\u83b7\u53d6\u5bfc\u822a\u5206\u7c7b\u3001\u65b0\u95fb\u5206\u7c7b\u3001\u6587\u7ae0\u5206\u7c7b\u4e0e\u56fe\u7247\u65e0\u635f\u538b\u7f29\u914d\u7f6e\u7684\u5206\u9875\u5217\u8868\u3002",
+                "tags": [
+                    "\u5185\u5bb9\u5206\u7c7b\u6a21\u5757"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "`LengthAwarePaginator`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LengthAwarePaginator"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "operationId": "cms.content.content.store_22",
+                "summary": "\u65b0\u589e\u4e00\u6761\u5185\u5bb9\u5206\u7c7b\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u5185\u5bb9\u5206\u7c7b\u6a21\u5757"
+                ],
+                "responses": {
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/content/image-compress-configs/{id}": {
+            "get": {
+                "operationId": "cms.content.content.show_23",
+                "summary": "\u6309\u4e3b\u952e ID \u67e5\u8be2\u5185\u5bb9\u5206\u7c7b\u6a21\u5757\u8be6\u60c5\u3002",
+                "tags": [
+                    "\u5185\u5bb9\u5206\u7c7b\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "operationId": "cms.content.content.update_24",
+                "summary": "\u6309\u4e3b\u952e ID \u66f4\u65b0\u5185\u5bb9\u5206\u7c7b\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u5185\u5bb9\u5206\u7c7b\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "operationId": "cms.content.content.update_25",
+                "summary": "\u6309\u4e3b\u952e ID \u66f4\u65b0\u5185\u5bb9\u5206\u7c7b\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u5185\u5bb9\u5206\u7c7b\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "cms.content.content.destroy_26",
+                "summary": "\u6309\u4e3b\u952e ID \u5220\u9664\u5185\u5bb9\u5206\u7c7b\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u5185\u5bb9\u5206\u7c7b\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/product/product-categories": {
+            "get": {
+                "operationId": "cms.product.product.index_27",
+                "description": "\u652f\u6301\u5173\u952e\u5b57\u641c\u7d22\uff08name \u5b57\u6bb5\uff09\u3001\u5404\u5b57\u6bb5\u7cbe\u786e\u7b5b\u9009\u3001\u6392\u5e8f\u4e0e\u5206\u9875\uff08per_page\uff09\u3002",
+                "summary": "\u83b7\u53d6\u5546\u54c1\u5206\u7c7b\u3001\u5546\u54c1\u4fe1\u606f\u3001\u5546\u54c1\u89c4\u683c\u7ec4\u3001\u89c4\u683c\u503c\u4e0e\u5546\u54c1 SKU\u7684\u5206\u9875\u5217\u8868\u3002",
+                "tags": [
+                    "\u5546\u54c1\u6a21\u5757"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "`LengthAwarePaginator`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LengthAwarePaginator"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "operationId": "cms.product.product.store_28",
+                "summary": "\u65b0\u589e\u4e00\u6761\u5546\u54c1\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u5546\u54c1\u6a21\u5757"
+                ],
+                "responses": {
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/product/product-categories/{id}": {
+            "get": {
+                "operationId": "cms.product.product.show_29",
+                "summary": "\u6309\u4e3b\u952e ID \u67e5\u8be2\u5546\u54c1\u6a21\u5757\u8be6\u60c5\u3002",
+                "tags": [
+                    "\u5546\u54c1\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "operationId": "cms.product.product.update_30",
+                "summary": "\u6309\u4e3b\u952e ID \u66f4\u65b0\u5546\u54c1\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u5546\u54c1\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "operationId": "cms.product.product.update_31",
+                "summary": "\u6309\u4e3b\u952e ID \u66f4\u65b0\u5546\u54c1\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u5546\u54c1\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "cms.product.product.destroy_32",
+                "summary": "\u6309\u4e3b\u952e ID \u5220\u9664\u5546\u54c1\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u5546\u54c1\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/product/products": {
+            "get": {
+                "operationId": "cms.product.product.index_33",
+                "description": "\u652f\u6301\u5173\u952e\u5b57\u641c\u7d22\uff08name \u5b57\u6bb5\uff09\u3001\u5404\u5b57\u6bb5\u7cbe\u786e\u7b5b\u9009\u3001\u6392\u5e8f\u4e0e\u5206\u9875\uff08per_page\uff09\u3002",
+                "summary": "\u83b7\u53d6\u5546\u54c1\u5206\u7c7b\u3001\u5546\u54c1\u4fe1\u606f\u3001\u5546\u54c1\u89c4\u683c\u7ec4\u3001\u89c4\u683c\u503c\u4e0e\u5546\u54c1 SKU\u7684\u5206\u9875\u5217\u8868\u3002",
+                "tags": [
+                    "\u5546\u54c1\u6a21\u5757"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "`LengthAwarePaginator`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LengthAwarePaginator"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "operationId": "cms.product.product.store_34",
+                "summary": "\u65b0\u589e\u4e00\u6761\u5546\u54c1\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u5546\u54c1\u6a21\u5757"
+                ],
+                "responses": {
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/product/products/{id}": {
+            "get": {
+                "operationId": "cms.product.product.show_35",
+                "summary": "\u6309\u4e3b\u952e ID \u67e5\u8be2\u5546\u54c1\u6a21\u5757\u8be6\u60c5\u3002",
+                "tags": [
+                    "\u5546\u54c1\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "operationId": "cms.product.product.update_36",
+                "summary": "\u6309\u4e3b\u952e ID \u66f4\u65b0\u5546\u54c1\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u5546\u54c1\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "operationId": "cms.product.product.update_37",
+                "summary": "\u6309\u4e3b\u952e ID \u66f4\u65b0\u5546\u54c1\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u5546\u54c1\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "cms.product.product.destroy_38",
+                "summary": "\u6309\u4e3b\u952e ID \u5220\u9664\u5546\u54c1\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u5546\u54c1\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/product/product-specs": {
+            "get": {
+                "operationId": "cms.product.product.index_39",
+                "description": "\u652f\u6301\u5173\u952e\u5b57\u641c\u7d22\uff08name \u5b57\u6bb5\uff09\u3001\u5404\u5b57\u6bb5\u7cbe\u786e\u7b5b\u9009\u3001\u6392\u5e8f\u4e0e\u5206\u9875\uff08per_page\uff09\u3002",
+                "summary": "\u83b7\u53d6\u5546\u54c1\u5206\u7c7b\u3001\u5546\u54c1\u4fe1\u606f\u3001\u5546\u54c1\u89c4\u683c\u7ec4\u3001\u89c4\u683c\u503c\u4e0e\u5546\u54c1 SKU\u7684\u5206\u9875\u5217\u8868\u3002",
+                "tags": [
+                    "\u5546\u54c1\u6a21\u5757"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "`LengthAwarePaginator`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LengthAwarePaginator"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "operationId": "cms.product.product.store_40",
+                "summary": "\u65b0\u589e\u4e00\u6761\u5546\u54c1\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u5546\u54c1\u6a21\u5757"
+                ],
+                "responses": {
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/product/product-specs/{id}": {
+            "get": {
+                "operationId": "cms.product.product.show_41",
+                "summary": "\u6309\u4e3b\u952e ID \u67e5\u8be2\u5546\u54c1\u6a21\u5757\u8be6\u60c5\u3002",
+                "tags": [
+                    "\u5546\u54c1\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "operationId": "cms.product.product.update_42",
+                "summary": "\u6309\u4e3b\u952e ID \u66f4\u65b0\u5546\u54c1\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u5546\u54c1\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "operationId": "cms.product.product.update_43",
+                "summary": "\u6309\u4e3b\u952e ID \u66f4\u65b0\u5546\u54c1\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u5546\u54c1\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "cms.product.product.destroy_44",
+                "summary": "\u6309\u4e3b\u952e ID \u5220\u9664\u5546\u54c1\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u5546\u54c1\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/product/product-spec-values": {
+            "get": {
+                "operationId": "cms.product.product.index_45",
+                "description": "\u652f\u6301\u5173\u952e\u5b57\u641c\u7d22\uff08name \u5b57\u6bb5\uff09\u3001\u5404\u5b57\u6bb5\u7cbe\u786e\u7b5b\u9009\u3001\u6392\u5e8f\u4e0e\u5206\u9875\uff08per_page\uff09\u3002",
+                "summary": "\u83b7\u53d6\u5546\u54c1\u5206\u7c7b\u3001\u5546\u54c1\u4fe1\u606f\u3001\u5546\u54c1\u89c4\u683c\u7ec4\u3001\u89c4\u683c\u503c\u4e0e\u5546\u54c1 SKU\u7684\u5206\u9875\u5217\u8868\u3002",
+                "tags": [
+                    "\u5546\u54c1\u6a21\u5757"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "`LengthAwarePaginator`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LengthAwarePaginator"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "operationId": "cms.product.product.store_46",
+                "summary": "\u65b0\u589e\u4e00\u6761\u5546\u54c1\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u5546\u54c1\u6a21\u5757"
+                ],
+                "responses": {
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/product/product-spec-values/{id}": {
+            "get": {
+                "operationId": "cms.product.product.show_47",
+                "summary": "\u6309\u4e3b\u952e ID \u67e5\u8be2\u5546\u54c1\u6a21\u5757\u8be6\u60c5\u3002",
+                "tags": [
+                    "\u5546\u54c1\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "operationId": "cms.product.product.update_48",
+                "summary": "\u6309\u4e3b\u952e ID \u66f4\u65b0\u5546\u54c1\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u5546\u54c1\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "operationId": "cms.product.product.update_49",
+                "summary": "\u6309\u4e3b\u952e ID \u66f4\u65b0\u5546\u54c1\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u5546\u54c1\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "cms.product.product.destroy_50",
+                "summary": "\u6309\u4e3b\u952e ID \u5220\u9664\u5546\u54c1\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u5546\u54c1\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/product/product-skus": {
+            "get": {
+                "operationId": "cms.product.product.index_51",
+                "description": "\u652f\u6301\u5173\u952e\u5b57\u641c\u7d22\uff08name \u5b57\u6bb5\uff09\u3001\u5404\u5b57\u6bb5\u7cbe\u786e\u7b5b\u9009\u3001\u6392\u5e8f\u4e0e\u5206\u9875\uff08per_page\uff09\u3002",
+                "summary": "\u83b7\u53d6\u5546\u54c1\u5206\u7c7b\u3001\u5546\u54c1\u4fe1\u606f\u3001\u5546\u54c1\u89c4\u683c\u7ec4\u3001\u89c4\u683c\u503c\u4e0e\u5546\u54c1 SKU\u7684\u5206\u9875\u5217\u8868\u3002",
+                "tags": [
+                    "\u5546\u54c1\u6a21\u5757"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "`LengthAwarePaginator`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LengthAwarePaginator"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "operationId": "cms.product.product.store_52",
+                "summary": "\u65b0\u589e\u4e00\u6761\u5546\u54c1\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u5546\u54c1\u6a21\u5757"
+                ],
+                "responses": {
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/product/product-skus/{id}": {
+            "get": {
+                "operationId": "cms.product.product.show_53",
+                "summary": "\u6309\u4e3b\u952e ID \u67e5\u8be2\u5546\u54c1\u6a21\u5757\u8be6\u60c5\u3002",
+                "tags": [
+                    "\u5546\u54c1\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "operationId": "cms.product.product.update_54",
+                "summary": "\u6309\u4e3b\u952e ID \u66f4\u65b0\u5546\u54c1\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u5546\u54c1\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "operationId": "cms.product.product.update_55",
+                "summary": "\u6309\u4e3b\u952e ID \u66f4\u65b0\u5546\u54c1\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u5546\u54c1\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "cms.product.product.destroy_56",
+                "summary": "\u6309\u4e3b\u952e ID \u5220\u9664\u5546\u54c1\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u5546\u54c1\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/user/cms-users": {
+            "get": {
+                "operationId": "cms.user.user.index_57",
+                "description": "\u652f\u6301\u5173\u952e\u5b57\u641c\u7d22\uff08name \u5b57\u6bb5\uff09\u3001\u5404\u5b57\u6bb5\u7cbe\u786e\u7b5b\u9009\u3001\u6392\u5e8f\u4e0e\u5206\u9875\uff08per_page\uff09\u3002",
+                "summary": "\u83b7\u53d6\u6838\u5fc3\u7528\u6237\u4fe1\u606f\u4e0e\u7b2c\u4e09\u65b9\u7cfb\u7edf\u767b\u5165\u8d26\u53f7\u7684\u5206\u9875\u5217\u8868\u3002",
+                "tags": [
+                    "\u7528\u6237\u6a21\u5757"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "`LengthAwarePaginator`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LengthAwarePaginator"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "operationId": "cms.user.user.store_58",
+                "summary": "\u65b0\u589e\u4e00\u6761\u7528\u6237\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u7528\u6237\u6a21\u5757"
+                ],
+                "responses": {
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/user/cms-users/{id}": {
+            "get": {
+                "operationId": "cms.user.user.show_59",
+                "summary": "\u6309\u4e3b\u952e ID \u67e5\u8be2\u7528\u6237\u6a21\u5757\u8be6\u60c5\u3002",
+                "tags": [
+                    "\u7528\u6237\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "operationId": "cms.user.user.update_60",
+                "summary": "\u6309\u4e3b\u952e ID \u66f4\u65b0\u7528\u6237\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u7528\u6237\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "operationId": "cms.user.user.update_61",
+                "summary": "\u6309\u4e3b\u952e ID \u66f4\u65b0\u7528\u6237\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u7528\u6237\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "cms.user.user.destroy_62",
+                "summary": "\u6309\u4e3b\u952e ID \u5220\u9664\u7528\u6237\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u7528\u6237\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/user/user-oauths": {
+            "get": {
+                "operationId": "cms.user.user.index_63",
+                "description": "\u652f\u6301\u5173\u952e\u5b57\u641c\u7d22\uff08name \u5b57\u6bb5\uff09\u3001\u5404\u5b57\u6bb5\u7cbe\u786e\u7b5b\u9009\u3001\u6392\u5e8f\u4e0e\u5206\u9875\uff08per_page\uff09\u3002",
+                "summary": "\u83b7\u53d6\u6838\u5fc3\u7528\u6237\u4fe1\u606f\u4e0e\u7b2c\u4e09\u65b9\u7cfb\u7edf\u767b\u5165\u8d26\u53f7\u7684\u5206\u9875\u5217\u8868\u3002",
+                "tags": [
+                    "\u7528\u6237\u6a21\u5757"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "`LengthAwarePaginator`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LengthAwarePaginator"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "operationId": "cms.user.user.store_64",
+                "summary": "\u65b0\u589e\u4e00\u6761\u7528\u6237\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u7528\u6237\u6a21\u5757"
+                ],
+                "responses": {
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/user/user-oauths/{id}": {
+            "get": {
+                "operationId": "cms.user.user.show_65",
+                "summary": "\u6309\u4e3b\u952e ID \u67e5\u8be2\u7528\u6237\u6a21\u5757\u8be6\u60c5\u3002",
+                "tags": [
+                    "\u7528\u6237\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "operationId": "cms.user.user.update_66",
+                "summary": "\u6309\u4e3b\u952e ID \u66f4\u65b0\u7528\u6237\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u7528\u6237\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "operationId": "cms.user.user.update_67",
+                "summary": "\u6309\u4e3b\u952e ID \u66f4\u65b0\u7528\u6237\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u7528\u6237\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "cms.user.user.destroy_68",
+                "summary": "\u6309\u4e3b\u952e ID \u5220\u9664\u7528\u6237\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u7528\u6237\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/system/install/status": {
+            "get": {
+                "operationId": "databaseInitializer.status",
+                "description": "\u51fa\u4e8e\u5b89\u5168\u8003\u8651\uff0c\u54cd\u5e94\u4e2d\u4e0d\u8fd4\u56de\u6570\u636e\u5e93\u5bc6\u7801\u660e\u6587\uff0c\u4ec5\u8fd4\u56de password_configured\n\u7528\u4e8e\u6807\u8bc6\u662f\u5426\u5df2\u914d\u7f6e\u5bc6\u7801\u3002",
+                "summary": "\u67e5\u8be2\u7cfb\u7edf\u5b89\u88c5\u72b6\u6001\u4e0e\u5f53\u524d\u6846\u67b6\u4e2d\u751f\u6548\u7684\u6570\u636e\u5e93\u914d\u7f6e\u3002",
+                "tags": [
+                    "\u7cfb\u7edf\u521d\u59cb\u5316"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "installed": {
+                                            "type": "boolean"
+                                        },
+                                        "database": {
+                                            "type": "object",
+                                            "properties": {
+                                                "driver": {
+                                                    "type": "string"
+                                                },
+                                                "host": {
+                                                    "type": "string"
+                                                },
+                                                "port": {
+                                                    "type": "integer"
+                                                },
+                                                "database": {
+                                                    "type": "string"
+                                                },
+                                                "username": {
+                                                    "type": "string"
+                                                },
+                                                "password_configured": {
+                                                    "type": "boolean"
+                                                },
+                                                "prefix": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "driver",
+                                                "host",
+                                                "port",
+                                                "database",
+                                                "username",
+                                                "password_configured",
+                                                "prefix"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "installed",
+                                        "database"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/system/install/test-connection": {
+            "post": {
+                "operationId": "databaseInitializer.testConnection",
+                "description": "\u8fde\u63a5\u6210\u529f\u8fd4\u56de 200\uff1b\u7cfb\u7edf\u5df2\u5b89\u88c5\u8fd4\u56de 409\uff1b\u8fde\u63a5\u5931\u8d25\u8fd4\u56de 422 \u5e76\u8bb0\u5f55\u5f02\u5e38\u65e5\u5fd7\uff0c\n\u65e5\u5fd7\u8be6\u60c5\u4e0d\u76f4\u63a5\u66b4\u9732\u7ed9\u5ba2\u6237\u7aef\uff0c\u907f\u514d\u6cc4\u9732\u6570\u636e\u5e93\u51ed\u636e\u3002",
+                "summary": "\u9a8c\u8bc1\u63d0\u4ea4\u7684\u6570\u636e\u5e93\u8fde\u63a5\u53c2\u6570\u662f\u5426\u53ef\u7528\uff0c\u4e0d\u5199\u5165\u4efb\u4f55\u914d\u7f6e\u3002",
+                "tags": [
+                    "\u7cfb\u7edf\u521d\u59cb\u5316"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/InitializeDatabaseRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "const": "\u6570\u636e\u5e93\u8fde\u63a5\u6210\u529f"
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "409": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "const": "\u7cfb\u7edf\u5df2\u5b8c\u6210\u521d\u59cb\u5316\uff0c\u7981\u6b62\u91cd\u590d\u914d\u7f6e"
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/system/install/initialize": {
+            "post": {
+                "operationId": "databaseInitializer.initialize",
+                "description": "\u4ec5\u5728\u7cfb\u7edf\u672a\u5b89\u88c5\u65f6\u53ef\u6267\u884c\u3002\u8fde\u63a5\u9a8c\u8bc1\u5931\u8d25\u65f6\u8fd4\u56de 422 \u4e14\u4e0d\u5199\u5165\u4efb\u4f55\u914d\u7f6e\uff1b\n\u6210\u529f\u540e\u8fd4\u56de 201 \u4ee5\u53ca\u751f\u6210\u7684\u914d\u7f6e\u6587\u4ef6\u4e0e .env \u8def\u5f84\u3002",
+                "summary": "\u521d\u59cb\u5316\u7cfb\u7edf\uff1a\u9a8c\u8bc1\u6570\u636e\u5e93\u8fde\u63a5\u540e\u751f\u6210\u914d\u7f6e\u6587\u4ef6\u3001\u5199\u5165 .env \u5e76\u540c\u6b65\u6846\u67b6\u914d\u7f6e\u3002",
+                "tags": [
+                    "\u7cfb\u7edf\u521d\u59cb\u5316"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/InitializeDatabaseRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "const": "\u7cfb\u7edf\u521d\u59cb\u5316\u5b8c\u6210"
+                                        },
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "generated_file": {
+                                                    "type": "string"
+                                                },
+                                                "environment_file": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "generated_file",
+                                                "environment_file"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "409": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "const": "\u7cfb\u7edf\u5df2\u5b8c\u6210\u521d\u59cb\u5316\uff0c\u7981\u6b62\u91cd\u590d\u914d\u7f6e"
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/system/system-configs": {
+            "get": {
+                "operationId": "cms.system.system.index_93",
+                "description": "\u652f\u6301\u5173\u952e\u5b57\u641c\u7d22\uff08name \u5b57\u6bb5\uff09\u3001\u5404\u5b57\u6bb5\u7cbe\u786e\u7b5b\u9009\u3001\u6392\u5e8f\u4e0e\u5206\u9875\uff08per_page\uff09\u3002",
+                "summary": "\u83b7\u53d6\u7cfb\u7edf\u521d\u59cb\u5316\u5b89\u88c5\u914d\u7f6e\u4e0e\u7ad9\u957f\u8054\u7edc\u65b9\u5f0f\u914d\u7f6e\u7684\u5206\u9875\u5217\u8868\u3002",
+                "tags": [
+                    "\u7cfb\u7edf\u914d\u7f6e\u6a21\u5757"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "`LengthAwarePaginator`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LengthAwarePaginator"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "operationId": "cms.system.system.store_94",
+                "summary": "\u65b0\u589e\u4e00\u6761\u7cfb\u7edf\u914d\u7f6e\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u7cfb\u7edf\u914d\u7f6e\u6a21\u5757"
+                ],
+                "responses": {
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/system/system-configs/{id}": {
+            "get": {
+                "operationId": "cms.system.system.show_95",
+                "summary": "\u6309\u4e3b\u952e ID \u67e5\u8be2\u7cfb\u7edf\u914d\u7f6e\u6a21\u5757\u8be6\u60c5\u3002",
+                "tags": [
+                    "\u7cfb\u7edf\u914d\u7f6e\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "operationId": "cms.system.system.update_96",
+                "summary": "\u6309\u4e3b\u952e ID \u66f4\u65b0\u7cfb\u7edf\u914d\u7f6e\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u7cfb\u7edf\u914d\u7f6e\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "operationId": "cms.system.system.update_97",
+                "summary": "\u6309\u4e3b\u952e ID \u66f4\u65b0\u7cfb\u7edf\u914d\u7f6e\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u7cfb\u7edf\u914d\u7f6e\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "cms.system.system.destroy_98",
+                "summary": "\u6309\u4e3b\u952e ID \u5220\u9664\u7cfb\u7edf\u914d\u7f6e\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u7cfb\u7edf\u914d\u7f6e\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/system/webmaster-contacts": {
+            "get": {
+                "operationId": "cms.system.system.index_99",
+                "description": "\u652f\u6301\u5173\u952e\u5b57\u641c\u7d22\uff08name \u5b57\u6bb5\uff09\u3001\u5404\u5b57\u6bb5\u7cbe\u786e\u7b5b\u9009\u3001\u6392\u5e8f\u4e0e\u5206\u9875\uff08per_page\uff09\u3002",
+                "summary": "\u83b7\u53d6\u7cfb\u7edf\u521d\u59cb\u5316\u5b89\u88c5\u914d\u7f6e\u4e0e\u7ad9\u957f\u8054\u7edc\u65b9\u5f0f\u914d\u7f6e\u7684\u5206\u9875\u5217\u8868\u3002",
+                "tags": [
+                    "\u7cfb\u7edf\u914d\u7f6e\u6a21\u5757"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "`LengthAwarePaginator`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LengthAwarePaginator"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "operationId": "cms.system.system.store_100",
+                "summary": "\u65b0\u589e\u4e00\u6761\u7cfb\u7edf\u914d\u7f6e\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u7cfb\u7edf\u914d\u7f6e\u6a21\u5757"
+                ],
+                "responses": {
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/system/webmaster-contacts/{id}": {
+            "get": {
+                "operationId": "cms.system.system.show_101",
+                "summary": "\u6309\u4e3b\u952e ID \u67e5\u8be2\u7cfb\u7edf\u914d\u7f6e\u6a21\u5757\u8be6\u60c5\u3002",
+                "tags": [
+                    "\u7cfb\u7edf\u914d\u7f6e\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "operationId": "cms.system.system.update_102",
+                "summary": "\u6309\u4e3b\u952e ID \u66f4\u65b0\u7cfb\u7edf\u914d\u7f6e\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u7cfb\u7edf\u914d\u7f6e\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "operationId": "cms.system.system.update_103",
+                "summary": "\u6309\u4e3b\u952e ID \u66f4\u65b0\u7cfb\u7edf\u914d\u7f6e\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u7cfb\u7edf\u914d\u7f6e\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "cms.system.system.destroy_104",
+                "summary": "\u6309\u4e3b\u952e ID \u5220\u9664\u7cfb\u7edf\u914d\u7f6e\u6a21\u5757\u6570\u636e\u3002",
+                "tags": [
+                    "\u7cfb\u7edf\u914d\u7f6e\u6a21\u5757"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "InitializeDatabaseRequest": {
+                "type": "object",
+                "properties": {
+                    "host": {
+                        "type": "string",
+                        "maxLength": 255
+                    },
+                    "port": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 65535
+                    },
+                    "database": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9_]+$",
+                        "maxLength": 255
+                    },
+                    "username": {
+                        "type": "string",
+                        "maxLength": 255
+                    },
+                    "password": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "maxLength": 255
+                    },
+                    "prefix": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "pattern": "^[A-Za-z0-9_]*$",
+                        "maxLength": 20
+                    }
+                },
+                "required": [
+                    "host",
+                    "port",
+                    "database",
+                    "username"
+                ],
+                "title": "InitializeDatabaseRequest"
+            },
+            "LengthAwarePaginator": {
+                "type": "object",
+                "properties": {
+                    "current_page": {
+                        "type": "integer",
+                        "minimum": 1
+                    },
+                    "data": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "first_page_url": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "from": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "minimum": 1
+                    },
+                    "last_page_url": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "last_page": {
+                        "type": "integer",
+                        "minimum": 1
+                    },
+                    "links": {
+                        "type": "array",
+                        "description": "Generated paginator links.",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "url": {
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ]
+                                },
+                                "label": {
+                                    "type": "string"
+                                },
+                                "active": {
+                                    "type": "boolean"
+                                }
+                            },
+                            "required": [
+                                "url",
+                                "label",
+                                "active"
+                            ]
+                        }
+                    },
+                    "next_page_url": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "path": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Base path for paginator generated URLs."
+                    },
+                    "per_page": {
+                        "type": "integer",
+                        "description": "Number of items shown per page.",
+                        "minimum": 0
+                    },
+                    "prev_page_url": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "to": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "description": "Number of the last item in the slice.",
+                        "minimum": 1
+                    },
+                    "total": {
+                        "type": "integer",
+                        "description": "Total number of items being paginated.",
+                        "minimum": 0
+                    }
+                },
+                "required": [
+                    "current_page",
+                    "data",
+                    "first_page_url",
+                    "from",
+                    "last_page_url",
+                    "last_page",
+                    "links",
+                    "next_page_url",
+                    "path",
+                    "per_page",
+                    "prev_page_url",
+                    "to",
+                    "total"
+                ],
+                "title": "LengthAwarePaginator"
+            }
+        },
+        "responses": {
+            "ValidationException": {
+                "description": "Validation error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "message": {
+                                    "type": "string",
+                                    "description": "Errors overview."
+                                },
+                                "errors": {
+                                    "type": "object",
+                                    "description": "A detailed description of each field that failed validation.",
+                                    "additionalProperties": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            },
+                            "required": [
+                                "message",
+                                "errors"
+                            ]
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
