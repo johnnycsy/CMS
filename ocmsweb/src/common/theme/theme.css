@@ -1,0 +1,77 @@
+/* OCMS 全局主题变量：ThemeSwitch 通过 html[data-theme] 切换 */
+:root {
+  color-scheme: light;
+  --ocms-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  /* 暖色系文本 */
+  --ocms-text-1: rgba(45, 24, 10, 0.9);
+  --ocms-text-2: rgba(66, 38, 18, 0.62);
+  --ocms-text-3: rgba(80, 46, 20, 0.42);
+
+  /* 暖色液态背景 */
+  --ocms-liquid-base: #ffe9d2;
+  --ocms-liquid-1: #ffb266;
+  --ocms-liquid-2: #ff8a5b;
+  --ocms-liquid-3: #ffd166;
+  --ocms-liquid-4: #f6a5c0;
+  --ocms-liquid-5: #ffc98b;
+  --ocms-liquid-opacity: 0.85;
+  --ocms-liquid-shine: rgba(255, 255, 255, 0.32);
+
+  /* 登录卡片与强调色 */
+  --ocms-card-bg: rgba(255, 252, 247, 0.72);
+  --ocms-card-border: rgba(255, 255, 255, 0.78);
+  --ocms-card-shadow: 0 24px 70px -28px rgba(132, 62, 12, 0.45), 0 2px 6px rgba(132, 62, 12, 0.08);
+  --ocms-accent: #e06a1f;
+  --ocms-accent-2: #ff9a4d;
+  --ocms-divider: rgba(122, 66, 22, 0.12);
+}
+
+html[data-theme='default'],
+html[data-theme='compact'] {
+  color-scheme: light;
+}
+
+html[data-theme='aliyun'] {
+  color-scheme: light;
+  --ocms-accent: #0070cc;
+  --ocms-accent-2: #2f97e8;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --ocms-text-1: rgba(255, 240, 224, 0.92);
+  --ocms-text-2: rgba(255, 226, 198, 0.64);
+  --ocms-text-3: rgba(255, 226, 198, 0.4);
+
+  --ocms-liquid-base: #1a0d06;
+  --ocms-liquid-1: #ff8f3f;
+  --ocms-liquid-2: #b3401d;
+  --ocms-liquid-3: #ffc266;
+  --ocms-liquid-4: #8c2f4a;
+  --ocms-liquid-5: #6b2d13;
+  --ocms-liquid-opacity: 0.55;
+  --ocms-liquid-shine: rgba(255, 160, 86, 0.16);
+
+  --ocms-card-bg: rgba(30, 19, 12, 0.62);
+  --ocms-card-border: rgba(255, 196, 128, 0.16);
+  --ocms-card-shadow: 0 28px 80px -30px rgba(0, 0, 0, 0.82), 0 2px 8px rgba(0, 0, 0, 0.35);
+  --ocms-accent: #ff9d4d;
+  --ocms-accent-2: #ffc46b;
+  --ocms-divider: rgba(255, 210, 160, 0.14);
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--ocms-font-family);
+  background: var(--ocms-liquid-base);
+  color: var(--ocms-text-1);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}

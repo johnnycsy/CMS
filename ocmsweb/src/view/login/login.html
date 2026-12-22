@@ -1,0 +1,89 @@
+<div class="login-page" [class.is-dark]="themeSwitch.isDark()">
+  <!-- 暖色动态液化背景 -->
+  <div class="liquid-bg" aria-hidden="true">
+    <span class="liquid-blob blob-1"></span>
+    <span class="liquid-blob blob-2"></span>
+    <span class="liquid-blob blob-3"></span>
+    <span class="liquid-blob blob-4"></span>
+    <span class="liquid-blob blob-5"></span>
+    <span class="liquid-shine"></span>
+  </div>
+
+  <header class="login-topbar">
+    <div class="brand">
+      <span class="brand-mark">
+        <nz-icon nzType="safety-certificate" nzTheme="outline"></nz-icon>
+      </span>
+      <span class="brand-text">
+        <strong>OCMS</strong>
+        <small>内容管理系统</small>
+      </span>
+    </div>
+
+    <div class="theme-picker">
+      <span class="theme-label">主题</span>
+      <app-theme-switch></app-theme-switch>
+    </div>
+  </header>
+
+  <main class="login-main">
+    <section class="login-card">
+      <div class="login-heading">
+        <h1>欢迎回来</h1>
+        <p>登录 OCMS 控制台，继续管理你的内容</p>
+      </div>
+
+      <form nz-form nzLayout="vertical" [formGroup]="loginForm" (ngSubmit)="submit()">
+        <nz-form-item>
+          <nz-form-label nzFor="username" nzRequired>账号</nz-form-label>
+          <nz-form-control nzErrorTip="请输入账号">
+            <nz-input-wrapper>
+              <nz-icon nzInputPrefix nzType="user" nzTheme="outline"></nz-icon>
+              <input
+                nz-input
+                nzSize="large"
+                id="username"
+                formControlName="username"
+                placeholder="用户名 / 邮箱"
+                autocomplete="username"
+              />
+            </nz-input-wrapper>
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-label nzFor="password" nzRequired>密码</nz-form-label>
+          <nz-form-control nzErrorTip="请输入密码">
+            <nz-input-password>
+              <nz-icon nzInputPrefix nzType="lock" nzTheme="outline"></nz-icon>
+              <input
+                nz-input
+                nzSize="large"
+                id="password"
+                formControlName="password"
+                placeholder="请输入密码"
+                autocomplete="current-password"
+              />
+            </nz-input-password>
+          </nz-form-control>
+        </nz-form-item>
+
+        <div class="form-meta">
+          <label nz-checkbox formControlName="remember">记住账号</label>
+          <button class="forgot-link" type="button" (click)="forgot()">忘记密码？</button>
+        </div>
+
+        <button nz-button nzType="primary" nzSize="large" nzBlock type="submit" [nzLoading]="loading()">
+          @if (!loading()) {
+            <nz-icon nzType="login" nzTheme="outline"></nz-icon>
+          }
+          <span>登 录</span>
+        </button>
+      </form>
+
+      <p class="login-tip">演示环境：输入任意账号与密码即可体验</p>
+    </section>
+  </main>
+
+  <footer class="login-footer">© {{ copyrightYears }} OCMS · 让内容管理更简单</footer>
+</div>

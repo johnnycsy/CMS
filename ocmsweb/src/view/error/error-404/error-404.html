@@ -1,0 +1,141 @@
+<div class="error-page" [style.--t]="timeScale()">
+  <!-- 暖色暗系动态液化背景 -->
+  <div class="liquid-bg" aria-hidden="true">
+    <span class="blob blob-a"></span>
+    <span class="blob blob-b"></span>
+    <span class="blob blob-c"></span>
+    <span class="blob blob-d"></span>
+    <span class="haze"></span>
+  </div>
+
+  <header class="page-topbar">
+    <a class="brand" routerLink="/" aria-label="返回 OCMS 首页">
+      <span class="brand-dot"></span>
+      <span class="brand-name">OCMS</span>
+    </a>
+
+    <div class="top-tools">
+      <div class="speed-control">
+        <nz-icon nzType="thunderbolt" nzTheme="outline"></nz-icon>
+        <span class="speed-label">动画速度</span>
+        <div class="speed-slider">
+          <nz-slider
+            [ngModel]="speed()"
+            [ngModelOptions]="{ standalone: true }"
+            (ngModelChange)="onSpeedChange($event)"
+            [nzMin]="minSpeed"
+            [nzMax]="maxSpeed"
+            [nzStep]="0.25"
+            [nzTipFormatter]="tipFormatter"
+          ></nz-slider>
+        </div>
+        <span class="speed-value">{{ speed() }}x</span>
+      </div>
+      <app-theme-switch></app-theme-switch>
+    </div>
+  </header>
+
+  <main class="error-main">
+    <div class="code-wrap">
+      <span class="code-glow" aria-hidden="true">404</span>
+      <h1 class="code">404</h1>
+    </div>
+    <h2 class="title">页面漂进了未知海域</h2>
+    <p class="desc">
+      你访问的页面可能已被移除、更名，或暂时无法抵达。<br />
+      不如随小船返航，回到熟悉的港湾。
+    </p>
+    <div class="actions">
+      <button nz-button nzType="primary" nzSize="large" type="button" (click)="goHome()">
+        <nz-icon nzType="home" nzTheme="outline"></nz-icon>
+        <span>返回首页</span>
+      </button>
+      <button nz-button nzSize="large" class="ghost-btn" type="button" (click)="goBack()">
+        <nz-icon nzType="arrow-left" nzTheme="outline"></nz-icon>
+        <span>返回上一页</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- 海浪与小船 -->
+  <div class="ocean" aria-hidden="true">
+    <svg class="wave wave-back" viewBox="0 0 1440 240" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="waveGradBack" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffb066" stop-opacity=".55" />
+          <stop offset="55%" stop-color="#c2410c" stop-opacity=".55" />
+          <stop offset="100%" stop-color="#3b1608" stop-opacity=".9" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M0,118 C120,64 240,172 360,118 C480,64 600,172 720,118 C840,64 960,172 1080,118 C1200,64 1320,172 1440,118 L1440,240 L0,240 Z"
+        fill="url(#waveGradBack)"
+      />
+    </svg>
+
+    <svg class="wave wave-mid" viewBox="0 0 1440 240" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="waveGradMid" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ff9a4d" stop-opacity=".78" />
+          <stop offset="60%" stop-color="#9a3412" stop-opacity=".88" />
+          <stop offset="100%" stop-color="#2a1005" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M0,142 C120,100 240,184 360,142 C480,100 600,184 720,142 C840,100 960,184 1080,142 C1200,100 1320,184 1440,142 L1440,240 L0,240 Z"
+        fill="url(#waveGradMid)"
+      />
+    </svg>
+
+    <div class="boat-wrap">
+      <svg class="boat" viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="boatHull" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#b45309" />
+            <stop offset="100%" stop-color="#3b1608" />
+          </linearGradient>
+          <linearGradient id="boatSailMain" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fff4e2" />
+            <stop offset="100%" stop-color="#ffb45e" />
+          </linearGradient>
+          <linearGradient id="boatSailSmall" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ffe2bd" />
+            <stop offset="100%" stop-color="#f08a3a" />
+          </linearGradient>
+        </defs>
+        <ellipse cx="100" cy="166" rx="62" ry="7" fill="#000" opacity=".25" />
+        <rect x="97" y="22" width="5" height="108" rx="2.5" fill="#4a1f0c" />
+        <path d="M102 27 L130 36 L102 46 Z" fill="#ff7a3d" />
+        <path d="M103 34 C150 58 148 104 138 122 L103 122 Z" fill="url(#boatSailMain)" />
+        <path d="M96 46 C66 66 62 102 68 122 L96 122 Z" fill="url(#boatSailSmall)" />
+        <path d="M96 50 C82 64 76 82 74 98 C82 84 90 74 96 68 Z" fill="#fff7ec" opacity=".45" />
+        <circle cx="90" cy="140" r="15" fill="#ffb45e" opacity=".22" />
+        <circle cx="90" cy="140" r="4" fill="#ffd08a" />
+        <path d="M26 122 Q100 146 174 122 L158 150 Q100 168 42 150 Z" fill="url(#boatHull)" />
+        <path
+          d="M34 124 Q100 144 166 124"
+          fill="none"
+          stroke="#ffd9a8"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          opacity=".72"
+        />
+        <path d="M50 145 Q100 157 150 145" fill="none" stroke="#2a1005" stroke-width="2" opacity=".45" />
+      </svg>
+    </div>
+
+    <svg class="wave wave-front" viewBox="0 0 1440 240" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="waveGradFront" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ff8a3c" stop-opacity=".9" />
+          <stop offset="45%" stop-color="#7c2d12" stop-opacity=".95" />
+          <stop offset="100%" stop-color="#1c0b04" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M0,152 C120,108 240,196 360,152 C480,108 600,196 720,152 C840,108 960,196 1080,152 C1200,108 1320,196 1440,152 L1440,240 L0,240 Z"
+        fill="url(#waveGradFront)"
+      />
+    </svg>
+  </div>
+</div>

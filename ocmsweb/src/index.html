@@ -1,11 +1,31 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN" data-theme="default">
 <head>
   <meta charset="utf-8">
-  <title>Ocmsweb</title>
+  <title>OCMS · 内容管理系统</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link id="ng-zorro-theme" rel="stylesheet" href="themes/ng-zorro-antd.min.css">
+  <script>
+    (function () {
+      try {
+        var themes = {
+          default: 'themes/ng-zorro-antd.min.css',
+          dark: 'themes/ng-zorro-antd.dark.min.css',
+          compact: 'themes/ng-zorro-antd.compact.min.css',
+          aliyun: 'themes/ng-zorro-antd.aliyun.min.css'
+        };
+        var mode = localStorage.getItem('ocmsweb.theme');
+        if (mode && themes[mode]) {
+          document.documentElement.setAttribute('data-theme', mode);
+          if (mode !== 'default') {
+            document.getElementById('ng-zorro-theme').setAttribute('href', themes[mode]);
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
 <app-view></app-view>
