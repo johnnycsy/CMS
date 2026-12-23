@@ -1,1 +1,28 @@
-<p>os works!</p>
+<nz-layout class="os-shell">
+  <nz-header class="os-header">
+    <app-header [collapsed]="siderCollapsed()" (toggleSider)="toggleSider()"></app-header>
+  </nz-header>
+
+  <nz-layout class="os-body">
+    <nz-sider
+      class="os-sider"
+      nzTheme="light"
+      [nzWidth]="224"
+      [nzCollapsedWidth]="0"
+      [nzCollapsed]="siderCollapsed()"
+      [nzTrigger]="null"
+    >
+      <app-sider></app-sider>
+    </nz-sider>
+
+    <nz-content class="os-content">
+      <div class="os-content-inner">
+        <router-outlet></router-outlet>
+      </div>
+    </nz-content>
+  </nz-layout>
+
+  <nz-footer class="os-footer">
+    <app-footer></app-footer>
+  </nz-footer>
+</nz-layout>

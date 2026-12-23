@@ -1,0 +1,106 @@
+:host {
+  display: block;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  color: var(--ocms-text-1);
+}
+
+.os-shell {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: var(--ocms-bg-page);
+  transition: background-color 0.35s ease;
+}
+
+/* 固定顶栏：不参与滚动 */
+.os-header {
+  position: relative;
+  z-index: 10;
+  flex-shrink: 0;
+  height: 64px;
+  line-height: normal;
+  padding: 0;
+  background: var(--ocms-bg-container);
+  border-bottom: 1px solid var(--ocms-border-color);
+  transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+
+/* 中间区域：占满 header 与 footer 之间的剩余高度 */
+.os-body {
+  display: flex;
+  flex-direction: row;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+/* 侧栏：高度跟随 body，内部菜单独立滚动 */
+.os-sider {
+  align-self: stretch;
+  height: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+  background: var(--ocms-bg-container);
+  border-inline-end: 1px solid var(--ocms-border-color);
+  transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+
+.os-sider.ant-layout-sider-collapsed {
+  border-inline-end-width: 0;
+}
+
+:host ::ng-deep .os-sider .ant-layout-sider-children {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* 内容区：全屏布局下唯一允许滚动的区域 */
+.os-content {
+  flex: 1;
+  align-self: stretch;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: transparent;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ocms-scrollbar) transparent;
+}
+
+.os-content::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.os-content::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: var(--ocms-scrollbar);
+}
+
+.os-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.os-content-inner {
+  min-height: 100%;
+  padding: 20px clamp(16px, 2.4vw, 28px);
+  box-sizing: border-box;
+}
+
+/* 固定底栏：不参与滚动 */
+.os-footer {
+  flex-shrink: 0;
+  padding: 0;
+  background: var(--ocms-bg-container);
+  border-top: 1px solid var(--ocms-border-color);
+  transition: background-color 0.35s ease, border-color 0.35s ease;
+}

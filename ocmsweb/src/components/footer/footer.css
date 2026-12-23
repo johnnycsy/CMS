@@ -1,0 +1,23 @@
+:host {
+  display: block;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 20px;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--ocms-text-3);
+}
+
+.footer-tech {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  background: var(--ocms-accent-soft);
+  color: var(--ocms-accent);
+}

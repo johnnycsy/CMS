@@ -1,0 +1,59 @@
+<div class="header-inner">
+  <div class="header-left">
+    <button
+      nz-button
+      nzType="text"
+      class="sider-trigger"
+      type="button"
+      (click)="toggleSider.emit()"
+      [attr.aria-label]="i18n.t('common.toggleMenu')"
+    >
+      <nz-icon [nzType]="collapsed() ? 'menu-unfold' : 'menu-fold'" nzTheme="outline"></nz-icon>
+    </button>
+
+    <a class="header-brand" routerLink="/os">
+      <span class="brand-mark">
+        <nz-icon nzType="safety-certificate" nzTheme="outline"></nz-icon>
+      </span>
+      <span class="brand-name">OCMS</span>
+    </a>
+    <span class="header-divider"></span>
+    <span class="header-subtitle">{{ i18n.t('brand.subtitle') }}</span>
+  </div>
+
+  <div class="header-right">
+    <div
+      class="user-box"
+      nz-dropdown
+      nzTrigger="hover"
+      nzPlacement="bottomRight"
+      [nzDropdownMenu]="userMenu"
+      tabindex="0"
+    >
+      <span class="avatar">
+        <nz-icon nzType="user" nzTheme="outline"></nz-icon>
+      </span>
+      <span class="user-name">{{ i18n.t('common.admin') }}</span>
+      <nz-icon class="user-arrow" nzType="down" nzTheme="outline"></nz-icon>
+    </div>
+
+    <nz-dropdown-menu #userMenu="nzDropdownMenu">
+      <div class="user-menu-panel">
+        <div class="menu-row">
+          <span class="menu-label">{{ i18n.t('common.theme') }}</span>
+          <app-theme-switch></app-theme-switch>
+        </div>
+        <div class="menu-row">
+          <span class="menu-label">{{ i18n.t('common.language') }}</span>
+          <app-i18n-switch></app-i18n-switch>
+        </div>
+        <div class="menu-divider"></div>
+        <!-- 菜单分隔线 -->
+        <button nz-button nzType="text" nzBlock class="menu-logout" type="button" (click)="logout()">
+          <nz-icon nzType="logout" nzTheme="outline"></nz-icon>
+          <span>{{ i18n.t('common.logout') }}</span>
+        </button>
+      </div>
+    </nz-dropdown-menu>
+  </div>
+</div>

@@ -16,12 +16,12 @@
       </span>
       <span class="brand-text">
         <strong>OCMS</strong>
-        <small>内容管理系统</small>
+        <small>{{ i18n.t('brand.subtitle') }}</small>
       </span>
     </div>
 
     <div class="theme-picker">
-      <span class="theme-label">主题</span>
+      <span class="theme-label">{{ i18n.t('common.theme') }}</span>
       <app-theme-switch></app-theme-switch>
     </div>
   </header>
@@ -29,14 +29,14 @@
   <main class="login-main">
     <section class="login-card">
       <div class="login-heading">
-        <h1>欢迎回来</h1>
-        <p>登录 OCMS 控制台，继续管理你的内容</p>
+        <h1>{{ i18n.t('login.title') }}</h1>
+        <p>{{ i18n.t('login.subtitle') }}</p>
       </div>
 
       <form nz-form nzLayout="vertical" [formGroup]="loginForm" (ngSubmit)="submit()">
         <nz-form-item>
-          <nz-form-label nzFor="username" nzRequired>账号</nz-form-label>
-          <nz-form-control nzErrorTip="请输入账号">
+          <nz-form-label nzFor="username" nzRequired>{{ i18n.t('login.username') }}</nz-form-label>
+          <nz-form-control [nzErrorTip]="i18n.t('login.usernameRequired')">
             <nz-input-wrapper>
               <nz-icon nzInputPrefix nzType="user" nzTheme="outline"></nz-icon>
               <input
@@ -44,7 +44,7 @@
                 nzSize="large"
                 id="username"
                 formControlName="username"
-                placeholder="用户名 / 邮箱"
+                [placeholder]="i18n.t('login.usernamePlaceholder')"
                 autocomplete="username"
               />
             </nz-input-wrapper>
@@ -52,8 +52,8 @@
         </nz-form-item>
 
         <nz-form-item>
-          <nz-form-label nzFor="password" nzRequired>密码</nz-form-label>
-          <nz-form-control nzErrorTip="请输入密码">
+          <nz-form-label nzFor="password" nzRequired>{{ i18n.t('login.password') }}</nz-form-label>
+          <nz-form-control [nzErrorTip]="i18n.t('login.passwordRequired')">
             <nz-input-password>
               <nz-icon nzInputPrefix nzType="lock" nzTheme="outline"></nz-icon>
               <input
@@ -61,7 +61,7 @@
                 nzSize="large"
                 id="password"
                 formControlName="password"
-                placeholder="请输入密码"
+                [placeholder]="i18n.t('login.passwordPlaceholder')"
                 autocomplete="current-password"
               />
             </nz-input-password>
@@ -69,21 +69,24 @@
         </nz-form-item>
 
         <div class="form-meta">
-          <label nz-checkbox formControlName="remember">记住账号</label>
-          <button class="forgot-link" type="button" (click)="forgot()">忘记密码？</button>
+          <label nz-checkbox formControlName="remember">{{ i18n.t('login.remember') }}</label>
+          <button class="forgot-link" type="button" (click)="forgot()">{{ i18n.t('login.forgot') }}</button>
         </div>
 
         <button nz-button nzType="primary" nzSize="large" nzBlock type="submit" [nzLoading]="loading()">
           @if (!loading()) {
             <nz-icon nzType="login" nzTheme="outline"></nz-icon>
           }
-          <span>登 录</span>
+          <span>{{ i18n.t('login.submit') }}</span>
         </button>
       </form>
 
-      <p class="login-tip">演示环境：输入任意账号与密码即可体验</p>
+      <div class="login-lang">
+        <span class="login-lang-label">{{ i18n.t('common.language') }}</span>
+        <app-i18n-switch></app-i18n-switch>
+      </div>
     </section>
   </main>
 
-  <footer class="login-footer">© {{ copyrightYears }} OCMS · 让内容管理更简单</footer>
+  <footer class="login-footer">© {{ copyrightYears }} {{ i18n.t('login.footer') }}</footer>
 </div>

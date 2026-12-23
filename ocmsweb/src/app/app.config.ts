@@ -7,10 +7,15 @@ import { provideNzIcons } from 'ng-zorro-antd/icon';
 import { zh_CN, provideNzI18n } from 'ng-zorro-antd/i18n';
 import {
   ArrowLeftOutline,
+  DownOutline,
   HomeOutline,
   LockOutline,
   LoginOutline,
+  LogoutOutline,
+  MenuFoldOutline,
+  MenuUnfoldOutline,
   SafetyCertificateOutline,
+  TeamOutline,
   ThunderboltOutline,
   UserOutline,
 } from '@ant-design/icons-angular/icons';
@@ -28,10 +33,15 @@ export const appConfig: ApplicationConfig = {
     provideNzI18n(zh_CN),
     provideNzIcons([
       ArrowLeftOutline,
+      DownOutline,
       HomeOutline,
       LockOutline,
       LoginOutline,
+      LogoutOutline,
+      MenuFoldOutline,
+      MenuUnfoldOutline,
       SafetyCertificateOutline,
+      TeamOutline,
       ThunderboltOutline,
       UserOutline,
     ]),

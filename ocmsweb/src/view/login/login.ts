@@ -8,6 +8,7 @@ import { NzFormModule } from 'ng-zorro-antd/form';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzInputModule } from 'ng-zorro-antd/input';
 import { NzMessageService } from 'ng-zorro-antd/message';
+import { I18n, I18nSwitch } from '../../common/i18n/i18n';
 import { ThemeSwitch, ThemeSwitchControl } from '../../common/theme/theme-switch';
 
 const REMEMBER_KEY = 'ocmsweb.login.remembered';
@@ -21,6 +22,7 @@ const REMEMBER_KEY = 'ocmsweb.login.remembered';
     NzFormModule,
     NzIconModule,
     NzInputModule,
+    I18nSwitch,
     ThemeSwitchControl,
   ],
   templateUrl: './login.html',
@@ -34,6 +36,7 @@ export class Login {
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   readonly themeSwitch = inject(ThemeSwitch);
+  readonly i18n = inject(I18n);
   readonly loading = signal(false);
   /** 页脚版权年份动态范围：起始年份 - 当前年份 */
   readonly copyrightYears = `${2020} - ${new Date().getFullYear()}`;
@@ -70,13 +73,13 @@ export class Login {
     this.timer = setTimeout(() => {
       this.loading.set(false);
       this.persistRememberedUsername(remember ? username.trim() : '');
-      this.message.success('登录成功，欢迎回来');
+      this.message.success(this.i18n.t('login.success'));
       void this.router.navigateByUrl('/os');
     }, 600);
   }
 
   forgot(): void {
-    this.message.info('请联系系统管理员重置密码');
+    this.message.info(this.i18n.t('login.forgotTip'));
   }
 
   private readRememberedUsername(): string {

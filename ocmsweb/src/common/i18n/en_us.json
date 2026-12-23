@@ -1,0 +1,35 @@
+{
+  "common": {
+    "theme": "Theme",
+    "language": "Language",
+    "toggleMenu": "Toggle navigation",
+    "admin": "Administrator",
+    "logout": "Sign out",
+    "logoutSuccess": "Signed out"
+  },
+  "brand": {
+    "subtitle": "Content Management System"
+  },
+  "menu": {
+    "title": "Navigation",
+    "home": "Home",
+    "userManagement": "User Management",
+    "empty": "No navigation"
+  },
+  "login": {
+    "title": "Welcome back",
+    "subtitle": "Sign in to the OCMS console and continue managing your content",
+    "username": "Account",
+    "usernamePlaceholder": "Username / Email",
+    "usernameRequired": "Please enter your account",
+    "password": "Password",
+    "passwordPlaceholder": "Please enter your password",
+    "passwordRequired": "Please enter your password",
+    "remember": "Remember me",
+    "forgot": "Forgot password?",
+    "submit": "Sign in",
+    "success": "Signed in successfully, welcome back",
+    "forgotTip": "Please contact the system administrator to reset your password",
+    "footer": "OCMS · Make content management simple"
+  }
+}

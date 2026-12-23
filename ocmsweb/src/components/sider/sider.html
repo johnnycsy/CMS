@@ -1,0 +1,27 @@
+<aside class="sider-inner">
+  <div class="sider-title">
+    <span class="sider-title-dot"></span>
+    <span>{{ i18n.t('menu.title') }}</span>
+  </div>
+
+  <ul nz-menu nzMode="inline" class="sider-menu">
+    @for (item of items; track item.link) {
+      <li
+        nz-menu-item
+        [nzSelected]="isActive(item)"
+        [routerLink]="item.link"
+        [attr.aria-current]="isActive(item) ? 'page' : null"
+      >
+        <nz-icon [nzType]="item.icon" nzTheme="outline"></nz-icon>
+        <span class="nav-label">{{ i18n.t(item.titleKey) }}</span>
+      </li>
+    } @empty {
+      <li class="sider-empty">{{ i18n.t('menu.empty') }}</li>
+    }
+  </ul>
+
+  <div class="sider-foot">
+    <span class="sider-foot-badge">v1.0</span>
+    <span>{{ i18n.t('brand.subtitle') }}</span>
+  </div>
+</aside>

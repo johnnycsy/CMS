@@ -2,7 +2,25 @@
   display: block;
 }
 
+/* 登录页专属暖色定制主题，不影响系统其它页面 */
 .login-page {
+  --ocms-liquid-base: #ffe9d2;
+  --ocms-liquid-1: #ffb266;
+  --ocms-liquid-2: #ff8a5b;
+  --ocms-liquid-3: #ffd166;
+  --ocms-liquid-4: #f6a5c0;
+  --ocms-liquid-5: #ffc98b;
+  --ocms-liquid-opacity: 0.85;
+  --ocms-liquid-shine: rgba(255, 255, 255, 0.32);
+  --ocms-card-bg: rgba(255, 252, 247, 0.72);
+  --ocms-card-border: rgba(255, 255, 255, 0.78);
+  --ocms-card-shadow: 0 24px 70px -28px rgba(132, 62, 12, 0.45), 0 2px 6px rgba(132, 62, 12, 0.08);
+  --ocms-text-1: rgba(45, 24, 10, 0.9);
+  --ocms-text-2: rgba(66, 38, 18, 0.62);
+  --ocms-text-3: rgba(80, 46, 20, 0.42);
+  --ocms-accent: #e06a1f;
+  --ocms-accent-2: #ff9a4d;
+  --ocms-accent-soft: rgba(224, 106, 31, 0.1);
   position: relative;
   isolation: isolate;
   display: flex;
@@ -12,6 +30,27 @@
   background: var(--ocms-liquid-base);
   color: var(--ocms-text-1);
   transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.login-page.is-dark {
+  color-scheme: dark;
+  --ocms-liquid-base: #1a0d06;
+  --ocms-liquid-1: #ff8f3f;
+  --ocms-liquid-2: #b3401d;
+  --ocms-liquid-3: #ffc266;
+  --ocms-liquid-4: #8c2f4a;
+  --ocms-liquid-5: #6b2d13;
+  --ocms-liquid-opacity: 0.55;
+  --ocms-liquid-shine: rgba(255, 160, 86, 0.16);
+  --ocms-card-bg: rgba(30, 19, 12, 0.62);
+  --ocms-card-border: rgba(255, 196, 128, 0.16);
+  --ocms-card-shadow: 0 28px 80px -30px rgba(0, 0, 0, 0.82), 0 2px 8px rgba(0, 0, 0, 0.35);
+  --ocms-text-1: rgba(255, 240, 224, 0.92);
+  --ocms-text-2: rgba(255, 226, 198, 0.64);
+  --ocms-text-3: rgba(255, 226, 198, 0.4);
+  --ocms-accent: #ff9d4d;
+  --ocms-accent-2: #ffc46b;
+  --ocms-accent-soft: rgba(255, 157, 77, 0.14);
 }
 
 /* 暖色动态液化背景 */
@@ -262,9 +301,12 @@
   color: var(--ocms-accent-2);
 }
 
-.login-tip {
-  margin: 18px 0 0;
-  text-align: center;
+.login-lang {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
   font-size: 12px;
   color: var(--ocms-text-3);
 }
