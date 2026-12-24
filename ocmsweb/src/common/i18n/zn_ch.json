@@ -17,7 +17,6 @@
     "aliyun": "阿里云"
   },
   "menu": {
-    "title": "导航菜单",
     "home": "首页",
     "userManagement": "用户管理",
     "empty": "暂无导航",

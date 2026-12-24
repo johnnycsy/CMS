@@ -5,6 +5,8 @@
       nzType="text"
       class="sider-trigger"
       type="button"
+      [class.is-collapsed]="collapsed()"
+      [attr.aria-expanded]="!collapsed()"
       (click)="toggleSider.emit()"
       [attr.aria-label]="i18n.t('common.toggleMenu')"
     >

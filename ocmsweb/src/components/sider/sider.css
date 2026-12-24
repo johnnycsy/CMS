@@ -17,25 +17,6 @@
   box-sizing: border-box;
 }
 
-.sider-title {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 12px 14px;
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  color: var(--ocms-text-3);
-}
-
-.sider-title-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--ocms-accent);
-  box-shadow: 0 0 8px var(--ocms-accent);
-}
-
 .sider-nav {
   flex: 1;
   min-height: 0;
@@ -93,7 +74,8 @@
   border-radius: 0.5px;
   color: var(--ocms-text-2);
   font-weight: 500;
-  transition: background 0.2s ease, color 0.2s ease;
+  transition: background var(--ocms-duration) var(--ocms-ease),
+    color var(--ocms-duration) var(--ocms-ease);
 }
 
 :host ::ng-deep .sider-menu .ant-menu-item .anticon {

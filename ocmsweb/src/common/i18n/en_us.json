@@ -17,7 +17,6 @@
     "aliyun": "Aliyun"
   },
   "menu": {
-    "title": "Navigation",
     "home": "Home",
     "userManagement": "User Management",
     "empty": "No navigation",

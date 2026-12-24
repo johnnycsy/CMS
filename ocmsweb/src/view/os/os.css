@@ -14,7 +14,7 @@
   height: 100%;
   overflow: hidden;
   background: var(--ocms-bg-page);
-  transition: background-color 0.35s ease;
+  transition: background-color var(--ocms-duration) var(--ocms-ease);
 }
 
 /* 固定顶栏：不参与滚动 */
@@ -27,7 +27,8 @@
   padding: 0;
   background: var(--ocms-bg-container);
   border-bottom: 1px solid var(--ocms-border-color);
-  transition: background-color 0.35s ease, border-color 0.35s ease;
+  transition: background-color var(--ocms-duration) var(--ocms-ease),
+    border-color var(--ocms-duration) var(--ocms-ease);
 }
 
 /* 中间区域：占满 header 与 footer 之间的剩余高度 */
@@ -40,7 +41,7 @@
   background: transparent;
 }
 
-/* 侧栏：高度跟随 body，内部菜单独立滚动 */
+/* 侧栏：高度跟随 body，内部菜单独立滚动；展开/收起统一动画 */
 .os-sider {
   align-self: stretch;
   height: 100%;
@@ -48,7 +49,12 @@
   box-sizing: border-box;
   background: var(--ocms-bg-container);
   border-inline-end: 1px solid var(--ocms-border-color);
-  transition: background-color 0.35s ease, border-color 0.35s ease;
+  transition: background-color var(--ocms-duration) var(--ocms-ease),
+    border-color var(--ocms-duration) var(--ocms-ease),
+    width var(--ocms-duration) var(--ocms-ease),
+    min-width var(--ocms-duration) var(--ocms-ease),
+    max-width var(--ocms-duration) var(--ocms-ease),
+    flex-basis var(--ocms-duration) var(--ocms-ease);
 }
 
 .os-sider.ant-layout-sider-collapsed {
@@ -102,5 +108,6 @@
   padding: 0;
   background: var(--ocms-bg-container);
   border-top: 1px solid var(--ocms-border-color);
-  transition: background-color 0.35s ease, border-color 0.35s ease;
+  transition: background-color var(--ocms-duration) var(--ocms-ease),
+    border-color var(--ocms-duration) var(--ocms-ease);
 }

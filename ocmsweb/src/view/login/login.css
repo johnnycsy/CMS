@@ -29,7 +29,8 @@
   overflow: hidden;
   background: var(--ocms-liquid-base);
   color: var(--ocms-text-1);
-  transition: background-color 0.4s ease, color 0.4s ease;
+  transition: background-color var(--ocms-duration) var(--ocms-ease),
+    color var(--ocms-duration) var(--ocms-ease);
 }
 
 .login-page.is-dark {
@@ -294,7 +295,7 @@
   color: var(--ocms-accent);
   font-size: 13px;
   cursor: pointer;
-  transition: color 0.2s ease;
+  transition: color var(--ocms-duration) var(--ocms-ease);
 }
 
 .forgot-link:hover {

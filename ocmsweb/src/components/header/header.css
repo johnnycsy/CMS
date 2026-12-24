@@ -27,11 +27,28 @@
   font-size: 18px;
   border-radius: 10px;
   color: var(--ocms-text-2);
+  transition: color var(--ocms-duration) var(--ocms-ease),
+    background-color var(--ocms-duration) var(--ocms-ease),
+    transform var(--ocms-duration) var(--ocms-ease);
 }
 
 .sider-trigger:hover {
   color: var(--ocms-accent);
   background: var(--ocms-accent-soft);
+}
+
+.sider-trigger:active {
+  transform: scale(0.92);
+}
+
+.sider-trigger nz-icon {
+  display: inline-flex;
+  transform: rotate(0deg);
+  transition: transform var(--ocms-duration) var(--ocms-ease);
+}
+
+.sider-trigger.is-collapsed nz-icon {
+  transform: rotate(180deg);
 }
 
 .header-brand {
@@ -86,7 +103,8 @@
   cursor: pointer;
   user-select: none;
   outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color var(--ocms-duration) var(--ocms-ease),
+    box-shadow var(--ocms-duration) var(--ocms-ease);
 }
 
 .user-box:hover,

@@ -20,6 +20,9 @@
   --ocms-card-bg: #ffffff;
   --ocms-card-border: #f0f0f0;
   --ocms-card-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  /* 全局动画参数：与 NG-ZORRO 官方动效一致，运行时由 App.applyAnimationVars() 覆盖 */
+  --ocms-duration: 200ms;
+  --ocms-ease: cubic-bezier(0.645, 0.045, 0.355, 1);
 }
 
 html[data-theme='default'],
@@ -64,5 +67,5 @@ body {
   background: var(--ocms-bg-page);
   color: var(--ocms-text-1);
   -webkit-font-smoothing: antialiased;
-  transition: background-color 0.35s ease, color 0.35s ease;
+  transition: background-color var(--ocms-duration) var(--ocms-ease), color var(--ocms-duration) var(--ocms-ease);
 }

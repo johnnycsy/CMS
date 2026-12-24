@@ -1,4 +1,11 @@
-import { ApplicationConfig, inject, provideAppInitializer, provideBrowserGlobalErrorListeners } from '@angular/core';
+import {
+  ApplicationConfig,
+  PLATFORM_ID,
+  inject,
+  provideAppInitializer,
+  provideBrowserGlobalErrorListeners,
+} from '@angular/core';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { provideRouter } from '@angular/router';
 
 import { routes } from './app.routes';
@@ -22,6 +29,7 @@ import {
 import { registerLocaleData } from '@angular/common';
 import zh from '@angular/common/locales/zh';
 import { ThemeSwitch } from '../common/theme/theme-switch';
+import { App } from '../common/config/app';
 
 registerLocaleData(zh);
 
@@ -47,6 +55,9 @@ export const appConfig: ApplicationConfig = {
     ]),
     provideAppInitializer(() => {
       inject(ThemeSwitch);
+      if (isPlatformBrowser(inject(PLATFORM_ID))) {
+        App.applyAnimationVars(inject(DOCUMENT).documentElement);
+      }
     }),
   ],
 };
