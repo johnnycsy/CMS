@@ -10,11 +10,22 @@
   "brand": {
     "subtitle": "内容管理系统"
   },
+  "theme": {
+    "default": "默认",
+    "dark": "暗色",
+    "compact": "紧凑",
+    "aliyun": "阿里云"
+  },
   "menu": {
     "title": "导航菜单",
     "home": "首页",
     "userManagement": "用户管理",
-    "empty": "暂无导航"
+    "empty": "暂无导航",
+    "groups": {
+      "default": "默认分组",
+      "overview": "概览",
+      "system": "系统管理"
+    }
   },
   "login": {
     "title": "欢迎回来",

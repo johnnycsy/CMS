@@ -10,11 +10,22 @@
   "brand": {
     "subtitle": "Content Management System"
   },
+  "theme": {
+    "default": "Default",
+    "dark": "Dark",
+    "compact": "Compact",
+    "aliyun": "Aliyun"
+  },
   "menu": {
     "title": "Navigation",
     "home": "Home",
     "userManagement": "User Management",
-    "empty": "No navigation"
+    "empty": "No navigation",
+    "groups": {
+      "default": "General",
+      "overview": "Overview",
+      "system": "System"
+    }
   },
   "login": {
     "title": "Welcome back",

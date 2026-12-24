@@ -36,32 +36,49 @@
   box-shadow: 0 0 8px var(--ocms-accent);
 }
 
-:host ::ng-deep .sider-menu.ant-menu {
+.sider-nav {
   flex: 1;
   min-height: 0;
   width: 100%;
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  background: transparent;
-  border-inline-end: none;
+  min-width: 0;
   overflow-x: hidden;
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: var(--ocms-scrollbar) transparent;
 }
 
-:host ::ng-deep .sider-menu.ant-menu::-webkit-scrollbar {
+.sider-nav::-webkit-scrollbar {
   width: 4px;
 }
 
-:host ::ng-deep .sider-menu.ant-menu::-webkit-scrollbar-thumb {
+.sider-nav::-webkit-scrollbar-thumb {
   border-radius: 999px;
   background: var(--ocms-scrollbar);
 }
 
-:host ::ng-deep .sider-menu.ant-menu::-webkit-scrollbar-track {
+.sider-nav::-webkit-scrollbar-track {
   background: transparent;
+}
+
+.sider-group + .sider-group {
+  margin-top: 10px;
+}
+
+.sider-group-title {
+  padding: 6px 14px 4px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--ocms-text-3);
+}
+
+:host ::ng-deep .sider-menu.ant-menu {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  background: transparent;
+  border-inline-end: none;
+  overflow: visible;
 }
 
 :host ::ng-deep .sider-menu .ant-menu-item {
@@ -116,12 +133,14 @@
   display: flex;
   flex-shrink: 0;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   margin-top: auto;
   padding: 12px 10px 2px;
   border-top: 1px solid var(--ocms-divider);
   font-size: 12px;
   color: var(--ocms-text-3);
+  text-align: center;
 }
 
 .sider-foot-badge {

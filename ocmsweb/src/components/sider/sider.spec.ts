@@ -21,8 +21,13 @@ describe('Sider', () => {
     await fixture.whenStable();
   });
 
-  it('should create', () => {
+  it('should create grouped navigation from os routes', () => {
     expect(component).toBeTruthy();
-    expect(component.items.map(item => item.link)).toEqual(['/os', '/os/userManagement']);
+    expect(component.groups.map(group => group.key)).toEqual(['overview', 'system']);
+    expect(component.groups.flatMap(group => group.items.map(item => item.link))).toEqual([
+      '/os',
+      '/os/userManagement',
+    ]);
+    expect(component.app.getVersion()).toBe('1.0');
   });
 });

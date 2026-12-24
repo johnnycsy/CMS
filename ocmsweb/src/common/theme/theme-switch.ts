@@ -2,12 +2,13 @@ import { isPlatformBrowser } from '@angular/common';
 import { Component, Injectable, PLATFORM_ID, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NzSegmentedModule, NzSegmentedOptions } from 'ng-zorro-antd/segmented';
+import { I18n } from '../i18n/i18n';
 
 export type ThemeMode = 'default' | 'dark' | 'compact' | 'aliyun';
 
 export interface ThemeOption {
   key: ThemeMode;
-  label: string;
+  labelKey: string;
   stylesheet: string;
   dark: boolean;
 }
@@ -15,12 +16,12 @@ export interface ThemeOption {
 export const THEME_STORAGE_KEY = 'ocmsweb.theme';
 export const THEME_STYLESHEET_ID = 'ng-zorro-theme';
 
-/** NG-ZORRO 官方主题样式：默认、暗色、紧凑、阿里云 */
+/** NG-ZORRO 官方主题样式：默认、暗色、紧凑、阿里云；显示名称由 i18n 提供 */
 export const THEME_OPTIONS: readonly ThemeOption[] = [
-  { key: 'default', label: '默认', stylesheet: 'themes/ng-zorro-antd.min.css', dark: false },
-  { key: 'dark', label: '暗色', stylesheet: 'themes/ng-zorro-antd.dark.min.css', dark: true },
-  { key: 'compact', label: '紧凑', stylesheet: 'themes/ng-zorro-antd.compact.min.css', dark: false },
-  { key: 'aliyun', label: '阿里云', stylesheet: 'themes/ng-zorro-antd.aliyun.min.css', dark: false },
+  { key: 'default', labelKey: 'theme.default', stylesheet: 'themes/ng-zorro-antd.min.css', dark: false },
+  { key: 'dark', labelKey: 'theme.dark', stylesheet: 'themes/ng-zorro-antd.dark.min.css', dark: true },
+  { key: 'compact', labelKey: 'theme.compact', stylesheet: 'themes/ng-zorro-antd.compact.min.css', dark: false },
+  { key: 'aliyun', labelKey: 'theme.aliyun', stylesheet: 'themes/ng-zorro-antd.aliyun.min.css', dark: false },
 ];
 
 /**
@@ -101,7 +102,7 @@ export class ThemeSwitch {
     <nz-segmented
       nzShape="round"
       nzSize="small"
-      [nzOptions]="options"
+      [nzOptions]="options()"
       [ngModel]="theme()"
       [ngModelOptions]="{ standalone: true }"
       (ngModelChange)="onThemeChange($event)"
@@ -112,12 +113,15 @@ export class ThemeSwitch {
 })
 export class ThemeSwitchControl {
   private readonly themeSwitch = inject(ThemeSwitch);
+  private readonly i18n = inject(I18n);
 
   readonly theme = this.themeSwitch.theme;
-  readonly options: NzSegmentedOptions = THEME_OPTIONS.map(option => ({
-    value: option.key,
-    label: option.label,
-  }));
+  readonly options = computed<NzSegmentedOptions>(() =>
+    THEME_OPTIONS.map(option => ({
+      value: option.key,
+      label: this.i18n.t(option.labelKey),
+    })),
+  );
 
   onThemeChange(value: string | number): void {
     this.themeSwitch.setTheme(value as ThemeMode);

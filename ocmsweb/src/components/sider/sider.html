@@ -4,24 +4,31 @@
     <span>{{ i18n.t('menu.title') }}</span>
   </div>
 
-  <ul nz-menu nzMode="inline" class="sider-menu">
-    @for (item of items; track item.link) {
-      <li
-        nz-menu-item
-        [nzSelected]="isActive(item)"
-        [routerLink]="item.link"
-        [attr.aria-current]="isActive(item) ? 'page' : null"
-      >
-        <nz-icon [nzType]="item.icon" nzTheme="outline"></nz-icon>
-        <span class="nav-label">{{ i18n.t(item.titleKey) }}</span>
-      </li>
+  <nav class="sider-nav">
+    @for (group of groups; track group.key) {
+      <div class="sider-group">
+        <div class="sider-group-title">{{ i18n.t(group.titleKey) }}</div>
+        <ul nz-menu nzMode="inline" class="sider-menu">
+          @for (item of group.items; track item.link) {
+            <li
+              nz-menu-item
+              [nzSelected]="isActive(item)"
+              [routerLink]="item.link"
+              [attr.aria-current]="isActive(item) ? 'page' : null"
+            >
+              <nz-icon [nzType]="item.icon" nzTheme="outline"></nz-icon>
+              <span class="nav-label">{{ i18n.t(item.titleKey) }}</span>
+            </li>
+          }
+        </ul>
+      </div>
     } @empty {
-      <li class="sider-empty">{{ i18n.t('menu.empty') }}</li>
+      <div class="sider-empty">{{ i18n.t('menu.empty') }}</div>
     }
-  </ul>
+  </nav>
 
   <div class="sider-foot">
-    <span class="sider-foot-badge">v1.0</span>
+    <span class="sider-foot-badge">v{{ app.getVersion() }}</span>
     <span>{{ i18n.t('brand.subtitle') }}</span>
   </div>
 </aside>
