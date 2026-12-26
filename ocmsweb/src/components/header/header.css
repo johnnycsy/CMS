@@ -163,6 +163,14 @@
   white-space: nowrap;
 }
 
+/* 主题/语言控件统一撑满整行，避免中英文文案变化导致间距跳动 */
+.menu-row app-theme-switch,
+.menu-row app-i18n-switch {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
 .menu-divider {
   height: 1px;
   margin: 8px 0;

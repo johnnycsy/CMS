@@ -1,5 +1,5 @@
 import { isPlatformBrowser } from '@angular/common';
-import { Component, Injectable, PLATFORM_ID, computed, inject, signal } from '@angular/core';
+import { Component, Injectable, PLATFORM_ID, computed, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NzSegmentedModule, NzSegmentedOptions } from 'ng-zorro-antd/segmented';
 import { I18n } from '../i18n/i18n';
@@ -102,6 +102,7 @@ export class ThemeSwitch {
     <nz-segmented
       nzShape="round"
       nzSize="small"
+      [nzBlock]="block()"
       [nzOptions]="options()"
       [ngModel]="theme()"
       [ngModelOptions]="{ standalone: true }"
@@ -115,6 +116,8 @@ export class ThemeSwitchControl {
   private readonly themeSwitch = inject(ThemeSwitch);
   private readonly i18n = inject(I18n);
 
+  /** 撑满容器宽度，使不同主题文案下控件宽度保持一致 */
+  readonly block = input(false);
   readonly theme = this.themeSwitch.theme;
   readonly options = computed<NzSegmentedOptions>(() =>
     THEME_OPTIONS.map(option => ({

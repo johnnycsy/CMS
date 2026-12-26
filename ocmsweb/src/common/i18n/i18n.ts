@@ -6,6 +6,7 @@ import {
   afterNextRender,
   computed,
   inject,
+  input,
   signal,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -113,6 +114,7 @@ export class I18n {
     <nz-segmented
       nzShape="round"
       nzSize="small"
+      [nzBlock]="block()"
       [nzOptions]="options"
       [ngModel]="lang()"
       [ngModelOptions]="{ standalone: true }"
@@ -125,6 +127,8 @@ export class I18n {
 export class I18nSwitch {
   private readonly i18n = inject(I18n);
 
+  /** 撑满容器宽度，使中英文等不同文案下控件宽度保持一致 */
+  readonly block = input(false);
   readonly lang = this.i18n.lang;
   readonly options: NzSegmentedOptions = LANGUAGE_OPTIONS.map(option => ({
     value: option.key,
