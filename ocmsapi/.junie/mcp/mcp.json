@@ -1,9 +1,9 @@
 {
     "mcpServers": {
         "laravel-boost": {
-            "command": "C:\\_server\\php-8.5.6\\php.exe",
+            "command": "C:\\_server\\php-8.6.1\\php.exe",
             "args": [
-                "D:\\_Develop\\PHP\\johnny\\CMS\\ocmsapi\\artisan",
+                "C:\\Johnny\\develop\\CMS\\ocmsapi\\artisan",
                 "boost:mcp"
             ]
         }
