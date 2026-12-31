@@ -43,6 +43,7 @@ class AppRouter
                 Route::post('new', 'NewClass')->name('ocms.new.class.new');
                 Route::post('set', 'SetClass')->name('ocms.new.class.set');
                 Route::get('get', 'GetClass')->name('ocms.new.class.get');
+                Route::get('target', 'GetClassTarget')->name('ocms.new.class.target');
                 Route::post('del', 'DelClass')->name('ocms.new.class.del');
             });
 
@@ -50,6 +51,7 @@ class AppRouter
                 Route::post('new', 'NewInfo')->name('ocms.new.item.new');
                 Route::post('set', 'SetInfo')->name('ocms.new.item.set');
                 Route::get('get', 'GetInfo')->name('ocms.new.item.get');
+                Route::get('target', 'GetInfoTarget')->name('ocms.new.item.target');
                 Route::post('del', 'DelInfo')->name('ocms.new.item.del');
             });
         });
@@ -65,6 +67,7 @@ class AppRouter
                 Route::post('new', 'NewClass')->name('ocms.nav.class.new');
                 Route::post('set', 'SetClass')->name('ocms.nav.class.set');
                 Route::get('get', 'GetClass')->name('ocms.nav.class.get');
+                Route::get('target', 'GetClassTarget')->name('ocms.nav.class.target');
                 Route::post('del', 'DelClass')->name('ocms.nav.class.del');
             });
 
@@ -72,6 +75,7 @@ class AppRouter
                 Route::post('new', 'NewNav')->name('ocms.nav.item.new');
                 Route::post('set', 'SetNav')->name('ocms.nav.item.set');
                 Route::get('get', 'GetNav')->name('ocms.nav.item.get');
+                Route::get('target', 'GetNavTarget')->name('ocms.nav.item.target');
                 Route::post('del', 'DelNav')->name('ocms.nav.item.del');
             });
         });
@@ -87,6 +91,7 @@ class AppRouter
                 Route::post('new', 'NewClass')->name('ocms.content.class.new');
                 Route::post('set', 'SetClass')->name('ocms.content.class.set');
                 Route::get('get', 'GetClass')->name('ocms.content.class.get');
+                Route::get('target', 'GetClassTarget')->name('ocms.content.class.target');
                 Route::post('del', 'DelClass')->name('ocms.content.class.del');
             });
 
@@ -94,6 +99,7 @@ class AppRouter
                 Route::post('new', 'NewContent')->name('ocms.content.item.new');
                 Route::post('set', 'SetContent')->name('ocms.content.item.set');
                 Route::get('get', 'GetContent')->name('ocms.content.item.get');
+                Route::get('target', 'GetContentTarget')->name('ocms.content.item.target');
                 Route::post('del', 'DelContent')->name('ocms.content.item.del');
             });
         });
@@ -108,6 +114,7 @@ class AppRouter
             Route::post('new', 'NewUser')->name('ocms.user.new');
             Route::post('set', 'SetUser')->name('ocms.user.set');
             Route::get('get', 'GetUser')->name('ocms.user.get');
+            Route::get('target', 'GetUserTarget')->name('ocms.user.target');
             Route::post('del', 'DelUser')->name('ocms.user.del');
         });
     }

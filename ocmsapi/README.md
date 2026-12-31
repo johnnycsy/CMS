@@ -58,7 +58,8 @@ app/Http/Controllers/ocms/
 
 - 统一入口命名：`new`（新增）、`set`（修改）、`get`（查询）、`del`（删除）
 - 新增成功返回 `201`；参数校验失败或重复数据返回 `422`；记录不存在返回 `404`
-- 查询接口支持 `id`、分类 ID、`keyword` 关键字等过滤条件
+- 列表查询 `get` 统一分页：`page` 默认 `1`、`size` 默认 `10`（最少 `10`、最多 `100`），响应为 Laravel 分页结构（`data`、`total`、`current_page`、`per_page`），支持分类 ID、`keyword` 等过滤条件
+- 单条查询走 `target?id=`：内容与新闻会联表返回 `class_info`（所属分类）与 `author`（作者信息）
 - 重复数据校验由 `Server` 层统一抛出 `ValidationException`，错误信息定位到具体字段
 
 ## 接口文档

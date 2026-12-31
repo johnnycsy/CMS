@@ -77,17 +77,30 @@ class UserControllers extends Controller
     }
 
     /**
-     * 查询用户
+     * 查询用户（分页列表）
      */
     public function GetUser(Request $request): JsonResponse
     {
         $filters = $request->validate([
-            'id' => ['sometimes', 'integer'],
             'user_code' => ['sometimes', 'string', 'max:255'],
             'keyword' => ['sometimes', 'string', 'max:255'],
+            'page' => ['sometimes', 'integer', 'min:1'],
+            'size' => ['sometimes', 'integer', 'min:10', 'max:100'],
         ]);
 
         return response()->json($this->userServer->getUser($filters));
+    }
+
+    /**
+     * 查询单个用户
+     */
+    public function GetUserTarget(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'id' => ['required', 'integer'],
+        ]);
+
+        return response()->json($this->userServer->getUserTarget((int) $validated['id']));
     }
 
     /**

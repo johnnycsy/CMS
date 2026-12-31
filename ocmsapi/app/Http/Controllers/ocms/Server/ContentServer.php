@@ -12,15 +12,16 @@ namespace App\Http\Controllers\ocms\Server;
 
 use App\Http\Controllers\ocms\Entity\ContentClassEntity;
 use App\Http\Controllers\ocms\Entity\ContentEntity;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Validation\ValidationException;
 
 /**
  * 内容模块业务逻辑
  *
- * 统一使用 new / set / get / del 作为方法入口，新增与更新均包含基础重复数据校验
+ * 统一使用 new / set / get / del 作为方法入口，新增与更新均包含基础重复数据校验；
+ * 列表查询统一分页（page 默认 1，size 默认 10），单条查询走 *Target 方法并联表关联信息
  */
-class ContentServer
+class ContentServer extends BaseServer
 {
     /**
      * 新增内容分类
@@ -62,21 +63,31 @@ class ContentServer
     }
 
     /**
-     * 查询内容分类
+     * 查询内容分类（分页列表）
      *
-     * @param  array{id?: int|string, co_affiliated_id?: int|string, co_superior_id?: int|string, keyword?: string}  $filters
-     * @return Collection<int, ContentClassEntity>
+     * @param  array{co_affiliated_id?: int|string, co_superior_id?: int|string, keyword?: string, page?: int|string, size?: int|string}  $filters
+     * @return LengthAwarePaginator<int, ContentClassEntity>
      */
-    public function getClass(array $filters = []): Collection
+    public function getClass(array $filters = []): LengthAwarePaginator
     {
         return ContentClassEntity::query()
-            ->when(isset($filters['id']), fn ($query) => $query->whereKey($filters['id']))
             ->when(isset($filters['co_affiliated_id']), fn ($query) => $query->where('co_affiliated_id', $filters['co_affiliated_id']))
             ->when(isset($filters['co_superior_id']), fn ($query) => $query->where('co_superior_id', $filters['co_superior_id']))
             ->when(! empty($filters['keyword']), fn ($query) => $query->where('co_class_name', 'like', '%'.$filters['keyword'].'%'))
             ->orderBy('co_class_order')
             ->orderBy('id')
-            ->get();
+            ->paginate(
+                perPage: $this->resolvePageSize($filters),
+                page: $this->resolvePage($filters),
+            );
+    }
+
+    /**
+     * 查询单个内容分类
+     */
+    public function getClassTarget(int $id): ContentClassEntity
+    {
+        return ContentClassEntity::findOrFail($id);
     }
 
     /**
@@ -127,20 +138,32 @@ class ContentServer
     }
 
     /**
-     * 查询内容
+     * 查询内容（分页列表）
      *
-     * @param  array{id?: int|string, oc_class_id?: int|string, oc_article_type?: string, keyword?: string}  $filters
-     * @return Collection<int, ContentEntity>
+     * @param  array{oc_class_id?: int|string, oc_article_type?: string, keyword?: string, page?: int|string, size?: int|string}  $filters
+     * @return LengthAwarePaginator<int, ContentEntity>
      */
-    public function getContent(array $filters = []): Collection
+    public function getContent(array $filters = []): LengthAwarePaginator
     {
         return ContentEntity::query()
-            ->when(isset($filters['id']), fn ($query) => $query->whereKey($filters['id']))
             ->when(isset($filters['oc_class_id']), fn ($query) => $query->where('oc_class_id', $filters['oc_class_id']))
             ->when(isset($filters['oc_article_type']), fn ($query) => $query->where('oc_article_type', $filters['oc_article_type']))
             ->when(! empty($filters['keyword']), fn ($query) => $query->where('oc_title', 'like', '%'.$filters['keyword'].'%'))
             ->orderByDesc('id')
-            ->get();
+            ->paginate(
+                perPage: $this->resolvePageSize($filters),
+                page: $this->resolvePage($filters),
+            );
+    }
+
+    /**
+     * 查询单条内容（联表：所属分类、作者信息）
+     */
+    public function getContentTarget(int $id): ContentEntity
+    {
+        return ContentEntity::query()
+            ->with(['classInfo', 'author'])
+            ->findOrFail($id);
     }
 
     /**

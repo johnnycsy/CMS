@@ -12,7 +12,7 @@ namespace App\Http\Controllers\ocms\Server;
 
 use App\Http\Controllers\ocms\Common\AppConfig;
 use App\Http\Controllers\ocms\Entity\UserEntity;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
 use RuntimeException;
@@ -20,7 +20,8 @@ use RuntimeException;
 /**
  * 用户模块业务逻辑
  *
- * 统一使用 new / set / get / del 作为方法入口，新增与更新均包含基础重复数据校验
+ * 统一使用 new / set / get / del 作为方法入口，新增与更新均包含基础重复数据校验；
+ * 列表查询统一分页（page 默认 1，size 默认 10），单条查询走 getUserTarget
  *
  * 密码采用「可逆传输 + 不可逆存储」两段式处理：
  * 1. 传输段：前端用 AES-256-GCM 与全局密钥加密，密文为 base64(iv + tag + 密文)，
@@ -31,7 +32,7 @@ use RuntimeException;
  * 两段式的好处是兼顾传输安全与存储安全：传输必须可逆才能被服务端还原校验，
  * 存储必须不可逆才能把泄露风险降到最低。
  */
-class UserServer
+class UserServer extends BaseServer
 {
     /**
      * 传输密文中的随机向量长度（字节）
@@ -209,22 +210,32 @@ class UserServer
     }
 
     /**
-     * 查询用户
+     * 查询用户（分页列表）
      *
-     * @param  array{id?: int|string, user_code?: string, keyword?: string}  $filters
-     * @return Collection<int, UserEntity>
+     * @param  array{user_code?: string, keyword?: string, page?: int|string, size?: int|string}  $filters
+     * @return LengthAwarePaginator<int, UserEntity>
      */
-    public function getUser(array $filters = []): Collection
+    public function getUser(array $filters = []): LengthAwarePaginator
     {
         return UserEntity::query()
-            ->when(isset($filters['id']), fn ($query) => $query->whereKey($filters['id']))
             ->when(isset($filters['user_code']), fn ($query) => $query->where('user_code', $filters['user_code']))
             ->when(! empty($filters['keyword']), fn ($query) => $query->where(function ($query) use ($filters) {
                 $query->where('user_name', 'like', '%'.$filters['keyword'].'%')
                     ->orWhere('nick_name', 'like', '%'.$filters['keyword'].'%');
             }))
             ->orderBy('id')
-            ->get();
+            ->paginate(
+                perPage: $this->resolvePageSize($filters),
+                page: $this->resolvePage($filters),
+            );
+    }
+
+    /**
+     * 查询单个用户
+     */
+    public function getUserTarget(int $id): UserEntity
+    {
+        return UserEntity::findOrFail($id);
     }
 
     /**

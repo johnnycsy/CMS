@@ -67,18 +67,31 @@ class NavigationControllers extends Controller
     }
 
     /**
-     * 查询导航分类
+     * 查询导航分类（分页列表）
      */
     public function GetClass(Request $request): JsonResponse
     {
         $filters = $request->validate([
-            'id' => ['sometimes', 'integer'],
             'nav_affiliated_id' => ['sometimes', 'integer'],
             'nav_superior_id' => ['sometimes', 'integer'],
             'keyword' => ['sometimes', 'string', 'max:255'],
+            'page' => ['sometimes', 'integer', 'min:1'],
+            'size' => ['sometimes', 'integer', 'min:10', 'max:100'],
         ]);
 
         return response()->json($this->navigationServer->getClass($filters));
+    }
+
+    /**
+     * 查询单个导航分类
+     */
+    public function GetClassTarget(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'id' => ['required', 'integer'],
+        ]);
+
+        return response()->json($this->navigationServer->getClassTarget((int) $validated['id']));
     }
 
     /**
@@ -142,18 +155,31 @@ class NavigationControllers extends Controller
     }
 
     /**
-     * 查询导航
+     * 查询导航（分页列表）
      */
     public function GetNav(Request $request): JsonResponse
     {
         $filters = $request->validate([
-            'id' => ['sometimes', 'integer'],
             'nav_code' => ['sometimes', 'string', 'max:255'],
             'nav_visible' => ['sometimes', 'integer'],
             'keyword' => ['sometimes', 'string', 'max:255'],
+            'page' => ['sometimes', 'integer', 'min:1'],
+            'size' => ['sometimes', 'integer', 'min:10', 'max:100'],
         ]);
 
         return response()->json($this->navigationServer->getNav($filters));
+    }
+
+    /**
+     * 查询单个导航
+     */
+    public function GetNavTarget(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'id' => ['required', 'integer'],
+        ]);
+
+        return response()->json($this->navigationServer->getNavTarget((int) $validated['id']));
     }
 
     /**

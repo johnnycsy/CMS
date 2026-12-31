@@ -10,6 +10,8 @@
 
 namespace App\Http\Controllers\ocms\Entity;
 
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
 /**
  * 文章/内容（os_content）
  */
@@ -44,4 +46,20 @@ class ContentEntity extends BaseEntity
         'oc_userId',
         'oc_published_at',
     ];
+
+    /**
+     * 所属分类
+     */
+    public function classInfo(): BelongsTo
+    {
+        return $this->belongsTo(ContentClassEntity::class, 'oc_class_id');
+    }
+
+    /**
+     * 作者信息
+     */
+    public function author(): BelongsTo
+    {
+        return $this->belongsTo(UserEntity::class, 'oc_userId');
+    }
 }

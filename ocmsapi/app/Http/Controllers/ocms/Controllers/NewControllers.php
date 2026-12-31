@@ -67,18 +67,31 @@ class NewControllers extends Controller
     }
 
     /**
-     * 查询新闻分类
+     * 查询新闻分类（分页列表）
      */
     public function GetClass(Request $request): JsonResponse
     {
         $filters = $request->validate([
-            'id' => ['sometimes', 'integer'],
             'new_affiliated_id' => ['sometimes', 'integer'],
             'new_superior_id' => ['sometimes', 'integer'],
             'keyword' => ['sometimes', 'string', 'max:255'],
+            'page' => ['sometimes', 'integer', 'min:1'],
+            'size' => ['sometimes', 'integer', 'min:10', 'max:100'],
         ]);
 
         return response()->json($this->newServer->getClass($filters));
+    }
+
+    /**
+     * 查询单个新闻分类
+     */
+    public function GetClassTarget(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'id' => ['required', 'integer'],
+        ]);
+
+        return response()->json($this->newServer->getClassTarget((int) $validated['id']));
     }
 
     /**
@@ -150,18 +163,31 @@ class NewControllers extends Controller
     }
 
     /**
-     * 查询新闻
+     * 查询新闻（分页列表）
      */
     public function GetInfo(Request $request): JsonResponse
     {
         $filters = $request->validate([
-            'id' => ['sometimes', 'integer'],
             'new_class_id' => ['sometimes', 'integer'],
             'new_article_type' => ['sometimes', 'string', 'max:255'],
             'keyword' => ['sometimes', 'string', 'max:255'],
+            'page' => ['sometimes', 'integer', 'min:1'],
+            'size' => ['sometimes', 'integer', 'min:10', 'max:100'],
         ]);
 
         return response()->json($this->newServer->getInfo($filters));
+    }
+
+    /**
+     * 查询单条新闻（含所属分类与作者信息）
+     */
+    public function GetInfoTarget(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'id' => ['required', 'integer'],
+        ]);
+
+        return response()->json($this->newServer->getInfoTarget((int) $validated['id']));
     }
 
     /**

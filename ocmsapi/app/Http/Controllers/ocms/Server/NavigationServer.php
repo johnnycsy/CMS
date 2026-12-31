@@ -12,15 +12,16 @@ namespace App\Http\Controllers\ocms\Server;
 
 use App\Http\Controllers\ocms\Entity\NavigationClassEntity;
 use App\Http\Controllers\ocms\Entity\NavigationEntity;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Validation\ValidationException;
 
 /**
  * 导航模块业务逻辑
  *
- * 统一使用 new / set / get / del 作为方法入口，新增与更新均包含基础重复数据校验
+ * 统一使用 new / set / get / del 作为方法入口，新增与更新均包含基础重复数据校验；
+ * 列表查询统一分页（page 默认 1，size 默认 10），单条查询走 *Target 方法
  */
-class NavigationServer
+class NavigationServer extends BaseServer
 {
     /**
      * 新增导航分类
@@ -62,21 +63,31 @@ class NavigationServer
     }
 
     /**
-     * 查询导航分类
+     * 查询导航分类（分页列表）
      *
-     * @param  array{id?: int|string, nav_affiliated_id?: int|string, nav_superior_id?: int|string, keyword?: string}  $filters
-     * @return Collection<int, NavigationClassEntity>
+     * @param  array{nav_affiliated_id?: int|string, nav_superior_id?: int|string, keyword?: string, page?: int|string, size?: int|string}  $filters
+     * @return LengthAwarePaginator<int, NavigationClassEntity>
      */
-    public function getClass(array $filters = []): Collection
+    public function getClass(array $filters = []): LengthAwarePaginator
     {
         return NavigationClassEntity::query()
-            ->when(isset($filters['id']), fn ($query) => $query->whereKey($filters['id']))
             ->when(isset($filters['nav_affiliated_id']), fn ($query) => $query->where('nav_affiliated_id', $filters['nav_affiliated_id']))
             ->when(isset($filters['nav_superior_id']), fn ($query) => $query->where('nav_superior_id', $filters['nav_superior_id']))
             ->when(! empty($filters['keyword']), fn ($query) => $query->where('nav_class_name', 'like', '%'.$filters['keyword'].'%'))
             ->orderBy('nav_order_nums')
             ->orderBy('id')
-            ->get();
+            ->paginate(
+                perPage: $this->resolvePageSize($filters),
+                page: $this->resolvePage($filters),
+            );
+    }
+
+    /**
+     * 查询单个导航分类
+     */
+    public function getClassTarget(int $id): NavigationClassEntity
+    {
+        return NavigationClassEntity::findOrFail($id);
     }
 
     /**
@@ -127,21 +138,31 @@ class NavigationServer
     }
 
     /**
-     * 查询导航
+     * 查询导航（分页列表）
      *
-     * @param  array{id?: int|string, nav_code?: string, nav_visible?: int|string, keyword?: string}  $filters
-     * @return Collection<int, NavigationEntity>
+     * @param  array{nav_code?: string, nav_visible?: int|string, keyword?: string, page?: int|string, size?: int|string}  $filters
+     * @return LengthAwarePaginator<int, NavigationEntity>
      */
-    public function getNav(array $filters = []): Collection
+    public function getNav(array $filters = []): LengthAwarePaginator
     {
         return NavigationEntity::query()
-            ->when(isset($filters['id']), fn ($query) => $query->whereKey($filters['id']))
             ->when(isset($filters['nav_code']), fn ($query) => $query->where('nav_code', $filters['nav_code']))
             ->when(isset($filters['nav_visible']), fn ($query) => $query->where('nav_visible', $filters['nav_visible']))
             ->when(! empty($filters['keyword']), fn ($query) => $query->where('nav_name', 'like', '%'.$filters['keyword'].'%'))
             ->orderBy('nav_order')
             ->orderBy('id')
-            ->get();
+            ->paginate(
+                perPage: $this->resolvePageSize($filters),
+                page: $this->resolvePage($filters),
+            );
+    }
+
+    /**
+     * 查询单个导航
+     */
+    public function getNavTarget(int $id): NavigationEntity
+    {
+        return NavigationEntity::findOrFail($id);
     }
 
     /**

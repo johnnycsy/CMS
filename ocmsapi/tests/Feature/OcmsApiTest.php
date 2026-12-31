@@ -117,8 +117,8 @@ test('可以按分类查询内容并删除', function () {
 
     $this->getJson('/api/app/content/item/get?oc_class_id=7')
         ->assertOk()
-        ->assertJsonCount(1)
-        ->assertJsonPath('0.oc_title', 'A');
+        ->assertJsonCount(1, 'data')
+        ->assertJsonPath('data.0.oc_title', 'A');
 
     $this->postJson('/api/app/content/item/del', ['id' => $content['id']])
         ->assertOk()
@@ -213,12 +213,95 @@ test('可以按关键字查询用户并删除', function () {
 
     $this->getJson('/api/app/user/get?keyword='.urlencode('小编'))
         ->assertOk()
-        ->assertJsonCount(1)
-        ->assertJsonPath('0.user_name', 'editor');
+        ->assertJsonCount(1, 'data')
+        ->assertJsonPath('data.0.user_name', 'editor');
 
     $this->postJson('/api/app/user/del', ['id' => $user['id']])
         ->assertOk()
         ->assertJsonPath('deleted', true);
 
     expect(UserEntity::query()->whereKey($user['id'])->exists())->toBeFalse();
+});
+
+test('列表查询默认分页且支持 page 与 size', function () {
+    foreach (range(1, 12) as $index) {
+        $this->postJson('/api/app/content/item/new', ['oc_title' => '文章'.$index, 'oc_class_id' => 3])->assertCreated();
+    }
+
+    $this->getJson('/api/app/content/item/get?oc_class_id=3')
+        ->assertOk()
+        ->assertJsonPath('total', 12)
+        ->assertJsonPath('per_page', 10)
+        ->assertJsonPath('current_page', 1)
+        ->assertJsonCount(10, 'data');
+
+    $this->getJson('/api/app/content/item/get?oc_class_id=3&page=2&size=10')
+        ->assertOk()
+        ->assertJsonPath('per_page', 10)
+        ->assertJsonPath('current_page', 2)
+        ->assertJsonCount(2, 'data');
+
+    $this->getJson('/api/app/content/item/get?oc_class_id=3&size=5')
+        ->assertStatus(422)
+        ->assertJsonValidationErrors('size');
+});
+
+test('内容单目标查询带出所属分类与作者信息', function () {
+    $class = $this->postJson('/api/app/content/class/new', ['co_class_name' => '公告'])->assertCreated()->json();
+    $user = $this->postJson('/api/app/user/new', ['user_name' => 'admin', 'password' => ocmsEncryptPassword('secret123')])->assertCreated()->json();
+    $content = $this->postJson('/api/app/content/item/new', [
+        'oc_title' => '系统公告',
+        'oc_class_id' => $class['id'],
+        'oc_userId' => $user['id'],
+    ])->assertCreated()->json();
+
+    $this->getJson('/api/app/content/class/target?id='.$class['id'])
+        ->assertOk()
+        ->assertJsonPath('co_class_name', '公告');
+
+    $this->getJson('/api/app/content/item/target?id='.$content['id'])
+        ->assertOk()
+        ->assertJsonPath('oc_title', '系统公告')
+        ->assertJsonPath('class_info.co_class_name', '公告')
+        ->assertJsonPath('author.user_name', 'admin')
+        ->assertJsonMissingPath('author.password');
+});
+
+test('新闻单目标查询带出所属分类与作者信息', function () {
+    $class = $this->postJson('/api/app/new/class/new', ['new_class_name' => '公司动态'])->assertCreated()->json();
+    $user = $this->postJson('/api/app/user/new', ['user_name' => 'editor', 'password' => ocmsEncryptPassword('secret123')])->assertCreated()->json();
+    $new = $this->postJson('/api/app/new/item/new', [
+        'new_title' => '新版上线',
+        'new_class_id' => $class['id'],
+        'new_userId' => $user['id'],
+    ])->assertCreated()->json();
+
+    $this->getJson('/api/app/new/item/target?id='.$new['id'])
+        ->assertOk()
+        ->assertJsonPath('new_title', '新版上线')
+        ->assertJsonPath('class_info.new_class_name', '公司动态')
+        ->assertJsonPath('author.user_name', 'editor');
+});
+
+test('导航与用户单目标查询返回对应记录', function () {
+    $nav = $this->postJson('/api/app/nav/item/new', ['nav_name' => '首页', 'nav_code' => 'home'])->assertCreated()->json();
+    $user = $this->postJson('/api/app/user/new', ['user_name' => 'admin', 'password' => ocmsEncryptPassword('secret123')])->assertCreated()->json();
+
+    $this->getJson('/api/app/nav/item/target?id='.$nav['id'])
+        ->assertOk()
+        ->assertJsonPath('nav_code', 'home');
+
+    $this->getJson('/api/app/user/target?id='.$user['id'])
+        ->assertOk()
+        ->assertJsonPath('user_name', 'admin')
+        ->assertJsonMissingPath('password');
+});
+
+test('单目标查询不存在或缺少 id 时返回对应错误', function () {
+    $this->getJson('/api/app/content/item/target?id=999')->assertNotFound();
+    $this->getJson('/api/app/user/target?id=999')->assertNotFound();
+
+    $this->getJson('/api/app/nav/item/target')
+        ->assertStatus(422)
+        ->assertJsonValidationErrors('id');
 });

@@ -10,6 +10,8 @@
 
 namespace App\Http\Controllers\ocms\Entity;
 
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
 /**
  * 新闻（os_new）
  */
@@ -44,4 +46,20 @@ class NewEntity extends BaseEntity
         'new_userId',
         'new_published_at',
     ];
+
+    /**
+     * 所属分类
+     */
+    public function classInfo(): BelongsTo
+    {
+        return $this->belongsTo(NewClassEntity::class, 'new_class_id');
+    }
+
+    /**
+     * 作者信息
+     */
+    public function author(): BelongsTo
+    {
+        return $this->belongsTo(UserEntity::class, 'new_userId');
+    }
 }

@@ -12,15 +12,16 @@ namespace App\Http\Controllers\ocms\Server;
 
 use App\Http\Controllers\ocms\Entity\NewClassEntity;
 use App\Http\Controllers\ocms\Entity\NewEntity;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Validation\ValidationException;
 
 /**
  * 新闻模块业务逻辑
  *
- * 统一使用 new / set / get / del 作为方法入口，新增与更新均包含基础重复数据校验
+ * 统一使用 new / set / get / del 作为方法入口，新增与更新均包含基础重复数据校验；
+ * 列表查询统一分页（page 默认 1，size 默认 10），单条查询走 *Target 方法并联表关联信息
  */
-class NewServer
+class NewServer extends BaseServer
 {
     /**
      * 新增新闻分类
@@ -62,21 +63,31 @@ class NewServer
     }
 
     /**
-     * 查询新闻分类
+     * 查询新闻分类（分页列表）
      *
-     * @param  array{id?: int|string, new_affiliated_id?: int|string, new_superior_id?: int|string, keyword?: string}  $filters
-     * @return Collection<int, NewClassEntity>
+     * @param  array{new_affiliated_id?: int|string, new_superior_id?: int|string, keyword?: string, page?: int|string, size?: int|string}  $filters
+     * @return LengthAwarePaginator<int, NewClassEntity>
      */
-    public function getClass(array $filters = []): Collection
+    public function getClass(array $filters = []): LengthAwarePaginator
     {
         return NewClassEntity::query()
-            ->when(isset($filters['id']), fn ($query) => $query->whereKey($filters['id']))
             ->when(isset($filters['new_affiliated_id']), fn ($query) => $query->where('new_affiliated_id', $filters['new_affiliated_id']))
             ->when(isset($filters['new_superior_id']), fn ($query) => $query->where('new_superior_id', $filters['new_superior_id']))
             ->when(! empty($filters['keyword']), fn ($query) => $query->where('new_class_name', 'like', '%'.$filters['keyword'].'%'))
             ->orderBy('new_class_order')
             ->orderBy('id')
-            ->get();
+            ->paginate(
+                perPage: $this->resolvePageSize($filters),
+                page: $this->resolvePage($filters),
+            );
+    }
+
+    /**
+     * 查询单个新闻分类
+     */
+    public function getClassTarget(int $id): NewClassEntity
+    {
+        return NewClassEntity::findOrFail($id);
     }
 
     /**
@@ -127,20 +138,32 @@ class NewServer
     }
 
     /**
-     * 查询新闻
+     * 查询新闻（分页列表）
      *
-     * @param  array{id?: int|string, new_class_id?: int|string, new_article_type?: string, keyword?: string}  $filters
-     * @return Collection<int, NewEntity>
+     * @param  array{new_class_id?: int|string, new_article_type?: string, keyword?: string, page?: int|string, size?: int|string}  $filters
+     * @return LengthAwarePaginator<int, NewEntity>
      */
-    public function getInfo(array $filters = []): Collection
+    public function getInfo(array $filters = []): LengthAwarePaginator
     {
         return NewEntity::query()
-            ->when(isset($filters['id']), fn ($query) => $query->whereKey($filters['id']))
             ->when(isset($filters['new_class_id']), fn ($query) => $query->where('new_class_id', $filters['new_class_id']))
             ->when(isset($filters['new_article_type']), fn ($query) => $query->where('new_article_type', $filters['new_article_type']))
             ->when(! empty($filters['keyword']), fn ($query) => $query->where('new_title', 'like', '%'.$filters['keyword'].'%'))
             ->orderByDesc('id')
-            ->get();
+            ->paginate(
+                perPage: $this->resolvePageSize($filters),
+                page: $this->resolvePage($filters),
+            );
+    }
+
+    /**
+     * 查询单条新闻（联表：所属分类、作者信息）
+     */
+    public function getInfoTarget(int $id): NewEntity
+    {
+        return NewEntity::query()
+            ->with(['classInfo', 'author'])
+            ->findOrFail($id);
     }
 
     /**

@@ -67,18 +67,31 @@ class ContentControllers extends Controller
     }
 
     /**
-     * 查询内容分类
+     * 查询内容分类（分页列表）
      */
     public function GetClass(Request $request): JsonResponse
     {
         $filters = $request->validate([
-            'id' => ['sometimes', 'integer'],
             'co_affiliated_id' => ['sometimes', 'integer'],
             'co_superior_id' => ['sometimes', 'integer'],
             'keyword' => ['sometimes', 'string', 'max:255'],
+            'page' => ['sometimes', 'integer', 'min:1'],
+            'size' => ['sometimes', 'integer', 'min:10', 'max:100'],
         ]);
 
         return response()->json($this->contentServer->getClass($filters));
+    }
+
+    /**
+     * 查询单个内容分类
+     */
+    public function GetClassTarget(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'id' => ['required', 'integer'],
+        ]);
+
+        return response()->json($this->contentServer->getClassTarget((int) $validated['id']));
     }
 
     /**
@@ -150,18 +163,31 @@ class ContentControllers extends Controller
     }
 
     /**
-     * 查询内容
+     * 查询内容（分页列表）
      */
     public function GetContent(Request $request): JsonResponse
     {
         $filters = $request->validate([
-            'id' => ['sometimes', 'integer'],
             'oc_class_id' => ['sometimes', 'integer'],
             'oc_article_type' => ['sometimes', 'string', 'max:255'],
             'keyword' => ['sometimes', 'string', 'max:255'],
+            'page' => ['sometimes', 'integer', 'min:1'],
+            'size' => ['sometimes', 'integer', 'min:10', 'max:100'],
         ]);
 
         return response()->json($this->contentServer->getContent($filters));
+    }
+
+    /**
+     * 查询单条内容（含所属分类与作者信息）
+     */
+    public function GetContentTarget(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'id' => ['required', 'integer'],
+        ]);
+
+        return response()->json($this->contentServer->getContentTarget((int) $validated['id']));
     }
 
     /**
