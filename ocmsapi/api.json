@@ -10,31 +10,7 @@
             "url": "http://localhost:8000/api"
         }
     ],
-    "security": [
-        {
-            "http": []
-        }
-    ],
     "paths": {
-        "/user": {
-            "get": {
-                "responses": {
-                    "200": {
-                        "description": "`User`",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/User"
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "$ref": "#/components/responses/AuthenticationException"
-                    }
-                }
-            }
-        },
         "/app/content/class/new": {
             "post": {
                 "operationId": "ocms.content.class.new",
@@ -121,8 +97,7 @@
                     "422": {
                         "$ref": "#/components/responses/ValidationException"
                     }
-                },
-                "security": []
+                }
             }
         },
         "/app/content/class/set": {
@@ -214,8 +189,7 @@
                     "422": {
                         "$ref": "#/components/responses/ValidationException"
                     }
-                },
-                "security": []
+                }
             }
         },
         "/app/content/class/get": {
@@ -273,8 +247,7 @@
                     "422": {
                         "$ref": "#/components/responses/ValidationException"
                     }
-                },
-                "security": []
+                }
             }
         },
         "/app/content/class/del": {
@@ -324,8 +297,7 @@
                     "422": {
                         "$ref": "#/components/responses/ValidationException"
                     }
-                },
-                "security": []
+                }
             }
         },
         "/app/content/item/new": {
@@ -462,8 +434,7 @@
                     "422": {
                         "$ref": "#/components/responses/ValidationException"
                     }
-                },
-                "security": []
+                }
             }
         },
         "/app/content/item/set": {
@@ -603,8 +574,7 @@
                     "422": {
                         "$ref": "#/components/responses/ValidationException"
                     }
-                },
-                "security": []
+                }
             }
         },
         "/app/content/item/get": {
@@ -663,8 +633,7 @@
                     "422": {
                         "$ref": "#/components/responses/ValidationException"
                     }
-                },
-                "security": []
+                }
             }
         },
         "/app/content/item/del": {
@@ -714,8 +683,7 @@
                     "422": {
                         "$ref": "#/components/responses/ValidationException"
                     }
-                },
-                "security": []
+                }
             }
         },
         "/app/nav/class/new": {
@@ -803,8 +771,7 @@
                     "422": {
                         "$ref": "#/components/responses/ValidationException"
                     }
-                },
-                "security": []
+                }
             }
         },
         "/app/nav/class/set": {
@@ -895,8 +862,7 @@
                     "422": {
                         "$ref": "#/components/responses/ValidationException"
                     }
-                },
-                "security": []
+                }
             }
         },
         "/app/nav/class/get": {
@@ -954,8 +920,7 @@
                     "422": {
                         "$ref": "#/components/responses/ValidationException"
                     }
-                },
-                "security": []
+                }
             }
         },
         "/app/nav/class/del": {
@@ -1005,8 +970,7 @@
                     "422": {
                         "$ref": "#/components/responses/ValidationException"
                     }
-                },
-                "security": []
+                }
             }
         },
         "/app/nav/item/new": {
@@ -1116,8 +1080,7 @@
                     "422": {
                         "$ref": "#/components/responses/ValidationException"
                     }
-                },
-                "security": []
+                }
             }
         },
         "/app/nav/item/set": {
@@ -1230,8 +1193,7 @@
                     "422": {
                         "$ref": "#/components/responses/ValidationException"
                     }
-                },
-                "security": []
+                }
             }
         },
         "/app/nav/item/get": {
@@ -1290,8 +1252,7 @@
                     "422": {
                         "$ref": "#/components/responses/ValidationException"
                     }
-                },
-                "security": []
+                }
             }
         },
         "/app/nav/item/del": {
@@ -1341,8 +1302,7 @@
                     "422": {
                         "$ref": "#/components/responses/ValidationException"
                     }
-                },
-                "security": []
+                }
             }
         },
         "/app/new/class/new": {
@@ -1431,8 +1391,7 @@
                     "422": {
                         "$ref": "#/components/responses/ValidationException"
                     }
-                },
-                "security": []
+                }
             }
         },
         "/app/new/class/set": {
@@ -1524,8 +1483,7 @@
                     "422": {
                         "$ref": "#/components/responses/ValidationException"
                     }
-                },
-                "security": []
+                }
             }
         },
         "/app/new/class/get": {
@@ -1583,8 +1541,7 @@
                     "422": {
                         "$ref": "#/components/responses/ValidationException"
                     }
-                },
-                "security": []
+                }
             }
         },
         "/app/new/class/del": {
@@ -1634,8 +1591,7 @@
                     "422": {
                         "$ref": "#/components/responses/ValidationException"
                     }
-                },
-                "security": []
+                }
             }
         },
         "/app/new/item/new": {
@@ -1772,8 +1728,7 @@
                     "422": {
                         "$ref": "#/components/responses/ValidationException"
                     }
-                },
-                "security": []
+                }
             }
         },
         "/app/new/item/set": {
@@ -1913,8 +1868,7 @@
                     "422": {
                         "$ref": "#/components/responses/ValidationException"
                     }
-                },
-                "security": []
+                }
             }
         },
         "/app/new/item/get": {
@@ -1973,8 +1927,7 @@
                     "422": {
                         "$ref": "#/components/responses/ValidationException"
                     }
-                },
-                "security": []
+                }
             }
         },
         "/app/new/item/del": {
@@ -2024,8 +1977,7 @@
                     "422": {
                         "$ref": "#/components/responses/ValidationException"
                     }
-                },
-                "security": []
+                }
             }
         },
         "/app/user/new": {
@@ -2149,8 +2101,7 @@
                     "422": {
                         "$ref": "#/components/responses/ValidationException"
                     }
-                },
-                "security": []
+                }
             }
         },
         "/app/user/set": {
@@ -2276,8 +2227,7 @@
                     "422": {
                         "$ref": "#/components/responses/ValidationException"
                     }
-                },
-                "security": []
+                }
             }
         },
         "/app/user/get": {
@@ -2329,8 +2279,7 @@
                     "422": {
                         "$ref": "#/components/responses/ValidationException"
                     }
-                },
-                "security": []
+                }
             }
         },
         "/app/user/del": {
@@ -2380,18 +2329,11 @@
                     "422": {
                         "$ref": "#/components/responses/ValidationException"
                     }
-                },
-                "security": []
+                }
             }
         }
     },
     "components": {
-        "securitySchemes": {
-            "http": {
-                "type": "http",
-                "scheme": "bearer"
-            }
-        },
         "schemas": {
             "ContentClassEntity": {
                 "type": "object",
@@ -3016,15 +2958,6 @@
                 ],
                 "title": "NewEntity"
             },
-            "User": {
-                "type": "array",
-                "items": {
-                    "type": "string"
-                },
-                "minItems": 0,
-                "maxItems": 0,
-                "title": "User"
-            },
             "UserEntity": {
                 "type": "object",
                 "properties": {
@@ -3140,25 +3073,6 @@
             }
         },
         "responses": {
-            "AuthenticationException": {
-                "description": "Unauthenticated",
-                "content": {
-                    "application/json": {
-                        "schema": {
-                            "type": "object",
-                            "properties": {
-                                "message": {
-                                    "type": "string",
-                                    "description": "Error overview."
-                                }
-                            },
-                            "required": [
-                                "message"
-                            ]
-                        }
-                    }
-                }
-            },
             "ValidationException": {
                 "description": "Validation error",
                 "content": {

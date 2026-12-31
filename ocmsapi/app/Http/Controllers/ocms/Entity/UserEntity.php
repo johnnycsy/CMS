@@ -10,11 +10,18 @@
 
 namespace App\Http\Controllers\ocms\Entity;
 
+use Illuminate\Auth\Authenticatable;
+use Illuminate\Contracts\Auth\Authenticatable as AuthenticatableContract;
+
 /**
  * 用户帐号（os_user）
+ *
+ * 同时作为 Laravel 的认证用户模型（config/auth.php 的 users provider）
  */
-class UserEntity extends BaseEntity
+class UserEntity extends BaseEntity implements AuthenticatableContract
 {
+    use Authenticatable;
+
     /**
      * 数据表名称
      *
