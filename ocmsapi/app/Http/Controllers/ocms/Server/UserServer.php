@@ -239,11 +239,26 @@ class UserServer extends BaseServer
     }
 
     /**
+     * 系统内置账号标识（oc_taps）
+     *
+     * 带此标识的账号属于系统账号，不允许删除
+     */
+    private const SYSTEM_TAG = 'system';
+
+    /**
      * 删除用户
+     *
+     * 系统账号（oc_taps = system）受保护，删除时返回 403
      */
     public function delUser(int $id): bool
     {
-        return UserEntity::query()->whereKey($id)->delete() > 0;
+        $user = UserEntity::findOrFail($id);
+
+        if ($user->oc_taps === self::SYSTEM_TAG) {
+            abort(403, '系统账号（oc_taps=system）不允许删除');
+        }
+
+        return (bool) $user->delete();
     }
 
     /**

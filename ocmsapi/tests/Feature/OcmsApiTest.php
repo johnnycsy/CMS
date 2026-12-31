@@ -297,6 +297,27 @@ test('导航与用户单目标查询返回对应记录', function () {
         ->assertJsonMissingPath('password');
 });
 
+test('系统账号不允许删除', function () {
+    $system = $this->postJson('/api/app/user/new', [
+        'user_name' => 'admin',
+        'password' => ocmsEncryptPassword('123456'),
+        'oc_taps' => 'system',
+    ])->assertCreated()->json();
+
+    $normal = $this->postJson('/api/app/user/new', [
+        'user_name' => 'editor',
+        'password' => ocmsEncryptPassword('123456'),
+    ])->assertCreated()->json();
+
+    $this->postJson('/api/app/user/del', ['id' => $system['id']])->assertForbidden();
+
+    expect(UserEntity::query()->whereKey($system['id'])->exists())->toBeTrue();
+
+    $this->postJson('/api/app/user/del', ['id' => $normal['id']])
+        ->assertOk()
+        ->assertJsonPath('deleted', true);
+});
+
 test('单目标查询不存在或缺少 id 时返回对应错误', function () {
     $this->getJson('/api/app/content/item/target?id=999')->assertNotFound();
     $this->getJson('/api/app/user/target?id=999')->assertNotFound();

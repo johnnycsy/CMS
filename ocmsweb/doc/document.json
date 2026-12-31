@@ -1,0 +1,4186 @@
+{
+  "openapi": "3.1.2",
+  "info": {
+    "title": "ocmsapi 接口文档",
+    "version": "1.0.0",
+    "description": "ocmsapi 内容管理系统接口文档：内容（content）、新闻（new）、导航（nav）、用户（user）四个模块，统一使用 new / set / get / del 作为接口入口。用户密码按 AES-256-GCM 加密传输，服务端解密后再做不可逆哈希存储。"
+  },
+  "servers": [
+    {
+      "url": "http://localhost/CMS/ocmsapi/public/api"
+    }
+  ],
+  "paths": {
+    "/app/content/class/new": {
+      "post": {
+        "operationId": "ocms.content.class.new",
+        "summary": "新增内容分类",
+        "tags": [
+          "Contents"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "co_class_name": {
+                    "type": "string",
+                    "maxLength": 255
+                  },
+                  "co_class_order": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "co_affiliated_id": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "co_superior_id": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "oc_notes": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "oc_des": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "oc_taps": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "guid": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "co_class_name"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentClassEntity"
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          }
+        }
+      }
+    },
+    "/app/content/class/set": {
+      "post": {
+        "operationId": "ocms.content.class.set",
+        "summary": "修改内容分类",
+        "tags": [
+          "Contents"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "co_class_name": {
+                    "type": "string",
+                    "maxLength": 255
+                  },
+                  "co_class_order": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "co_affiliated_id": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "co_superior_id": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "oc_notes": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "oc_des": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "oc_taps": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "guid": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentClassEntity"
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          }
+        }
+      }
+    },
+    "/app/content/class/get": {
+      "get": {
+        "operationId": "ocms.content.class.get",
+        "summary": "查询内容分类（分页列表）",
+        "tags": [
+          "Contents"
+        ],
+        "parameters": [
+          {
+            "name": "co_affiliated_id",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "co_superior_id",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "keyword",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 10,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "current_page": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/ContentClassEntity"
+                      }
+                    },
+                    "first_page_url": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "from": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 1
+                    },
+                    "last_page_url": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "last_page": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "links": {
+                      "type": "array",
+                      "description": "Generated paginator links.",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "url": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "label": {
+                            "type": "string"
+                          },
+                          "active": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "url",
+                          "label",
+                          "active"
+                        ]
+                      }
+                    },
+                    "next_page_url": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "path": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "Base path for paginator generated URLs."
+                    },
+                    "per_page": {
+                      "type": "integer",
+                      "description": "Number of items shown per page.",
+                      "minimum": 0
+                    },
+                    "prev_page_url": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "to": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "description": "Number of the last item in the slice.",
+                      "minimum": 1
+                    },
+                    "total": {
+                      "type": "integer",
+                      "description": "Total number of items being paginated.",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "current_page",
+                    "data",
+                    "first_page_url",
+                    "from",
+                    "last_page_url",
+                    "last_page",
+                    "links",
+                    "next_page_url",
+                    "path",
+                    "per_page",
+                    "prev_page_url",
+                    "to",
+                    "total"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          }
+        }
+      }
+    },
+    "/app/content/class/target": {
+      "get": {
+        "operationId": "ocms.content.class.target",
+        "summary": "查询单个内容分类",
+        "tags": [
+          "Contents"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentClassEntity"
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          }
+        }
+      }
+    },
+    "/app/content/class/del": {
+      "post": {
+        "operationId": "ocms.content.class.del",
+        "summary": "删除内容分类",
+        "tags": [
+          "Contents"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "deleted": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "deleted"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          }
+        }
+      }
+    },
+    "/app/content/item/new": {
+      "post": {
+        "operationId": "ocms.content.item.new",
+        "summary": "新增内容",
+        "tags": [
+          "Contents"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "oc_title": {
+                    "type": "string",
+                    "maxLength": 255
+                  },
+                  "oc_subtitle": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "oc_summary": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "oc_content": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "oc_cover_image": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "oc_class_id": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "oc_article_type": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "oc_source": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "oc_source_url": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "oc_userId": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "oc_published_at": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "oc_notes": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "oc_des": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "oc_taps": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "guid": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "oc_title"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentEntity"
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          }
+        }
+      }
+    },
+    "/app/content/item/set": {
+      "post": {
+        "operationId": "ocms.content.item.set",
+        "summary": "修改内容",
+        "tags": [
+          "Contents"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "oc_title": {
+                    "type": "string",
+                    "maxLength": 255
+                  },
+                  "oc_subtitle": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "oc_summary": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "oc_content": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "oc_cover_image": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "oc_class_id": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "oc_article_type": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "oc_source": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "oc_source_url": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "oc_userId": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "oc_published_at": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "oc_notes": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "oc_des": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "oc_taps": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "guid": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentEntity"
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          }
+        }
+      }
+    },
+    "/app/content/item/get": {
+      "get": {
+        "operationId": "ocms.content.item.get",
+        "summary": "查询内容（分页列表）",
+        "tags": [
+          "Contents"
+        ],
+        "parameters": [
+          {
+            "name": "oc_class_id",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "oc_article_type",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            }
+          },
+          {
+            "name": "keyword",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 10,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "current_page": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/ContentEntity"
+                      }
+                    },
+                    "first_page_url": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "from": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 1
+                    },
+                    "last_page_url": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "last_page": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "links": {
+                      "type": "array",
+                      "description": "Generated paginator links.",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "url": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "label": {
+                            "type": "string"
+                          },
+                          "active": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "url",
+                          "label",
+                          "active"
+                        ]
+                      }
+                    },
+                    "next_page_url": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "path": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "Base path for paginator generated URLs."
+                    },
+                    "per_page": {
+                      "type": "integer",
+                      "description": "Number of items shown per page.",
+                      "minimum": 0
+                    },
+                    "prev_page_url": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "to": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "description": "Number of the last item in the slice.",
+                      "minimum": 1
+                    },
+                    "total": {
+                      "type": "integer",
+                      "description": "Total number of items being paginated.",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "current_page",
+                    "data",
+                    "first_page_url",
+                    "from",
+                    "last_page_url",
+                    "last_page",
+                    "links",
+                    "next_page_url",
+                    "path",
+                    "per_page",
+                    "prev_page_url",
+                    "to",
+                    "total"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          }
+        }
+      }
+    },
+    "/app/content/item/target": {
+      "get": {
+        "operationId": "ocms.content.item.target",
+        "summary": "查询单条内容（含所属分类与作者信息）",
+        "tags": [
+          "Contents"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentEntity"
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          }
+        }
+      }
+    },
+    "/app/content/item/del": {
+      "post": {
+        "operationId": "ocms.content.item.del",
+        "summary": "删除内容",
+        "tags": [
+          "Contents"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "deleted": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "deleted"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          }
+        }
+      }
+    },
+    "/app/nav/class/new": {
+      "post": {
+        "operationId": "ocms.nav.class.new",
+        "summary": "新增导航分类",
+        "tags": [
+          "Navigations"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nav_class_name": {
+                    "type": "string",
+                    "maxLength": 255
+                  },
+                  "nav_affiliated_id": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "nav_superior_id": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "nav_order_nums": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "oc_notes": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "oc_des": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "oc_taps": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "guid": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "nav_class_name"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NavigationClassEntity"
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          }
+        }
+      }
+    },
+    "/app/nav/class/set": {
+      "post": {
+        "operationId": "ocms.nav.class.set",
+        "summary": "修改导航分类",
+        "tags": [
+          "Navigations"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "nav_class_name": {
+                    "type": "string",
+                    "maxLength": 255
+                  },
+                  "nav_affiliated_id": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "nav_superior_id": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "nav_order_nums": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "oc_notes": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "oc_des": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "oc_taps": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "guid": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NavigationClassEntity"
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          }
+        }
+      }
+    },
+    "/app/nav/class/get": {
+      "get": {
+        "operationId": "ocms.nav.class.get",
+        "summary": "查询导航分类（分页列表）",
+        "tags": [
+          "Navigations"
+        ],
+        "parameters": [
+          {
+            "name": "nav_affiliated_id",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "nav_superior_id",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "keyword",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 10,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "current_page": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/NavigationClassEntity"
+                      }
+                    },
+                    "first_page_url": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "from": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 1
+                    },
+                    "last_page_url": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "last_page": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "links": {
+                      "type": "array",
+                      "description": "Generated paginator links.",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "url": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "label": {
+                            "type": "string"
+                          },
+                          "active": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "url",
+                          "label",
+                          "active"
+                        ]
+                      }
+                    },
+                    "next_page_url": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "path": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "Base path for paginator generated URLs."
+                    },
+                    "per_page": {
+                      "type": "integer",
+                      "description": "Number of items shown per page.",
+                      "minimum": 0
+                    },
+                    "prev_page_url": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "to": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "description": "Number of the last item in the slice.",
+                      "minimum": 1
+                    },
+                    "total": {
+                      "type": "integer",
+                      "description": "Total number of items being paginated.",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "current_page",
+                    "data",
+                    "first_page_url",
+                    "from",
+                    "last_page_url",
+                    "last_page",
+                    "links",
+                    "next_page_url",
+                    "path",
+                    "per_page",
+                    "prev_page_url",
+                    "to",
+                    "total"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          }
+        }
+      }
+    },
+    "/app/nav/class/target": {
+      "get": {
+        "operationId": "ocms.nav.class.target",
+        "summary": "查询单个导航分类",
+        "tags": [
+          "Navigations"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NavigationClassEntity"
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          }
+        }
+      }
+    },
+    "/app/nav/class/del": {
+      "post": {
+        "operationId": "ocms.nav.class.del",
+        "summary": "删除导航分类",
+        "tags": [
+          "Navigations"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "deleted": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "deleted"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          }
+        }
+      }
+    },
+    "/app/nav/item/new": {
+      "post": {
+        "operationId": "ocms.nav.item.new",
+        "summary": "新增导航",
+        "tags": [
+          "Navigations"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nav_name": {
+                    "type": "string",
+                    "maxLength": 255
+                  },
+                  "nav_icon": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "nav_code": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "nav_url": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "nav_target": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "nav_order": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "nav_visible": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "oc_notes": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "oc_des": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "oc_taps": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "guid": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "nav_name"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NavigationEntity"
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          }
+        }
+      }
+    },
+    "/app/nav/item/set": {
+      "post": {
+        "operationId": "ocms.nav.item.set",
+        "summary": "修改导航",
+        "tags": [
+          "Navigations"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "nav_name": {
+                    "type": "string",
+                    "maxLength": 255
+                  },
+                  "nav_icon": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "nav_code": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "nav_url": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "nav_target": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "nav_order": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "nav_visible": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "oc_notes": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "oc_des": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "oc_taps": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "guid": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NavigationEntity"
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          }
+        }
+      }
+    },
+    "/app/nav/item/get": {
+      "get": {
+        "operationId": "ocms.nav.item.get",
+        "summary": "查询导航（分页列表）",
+        "tags": [
+          "Navigations"
+        ],
+        "parameters": [
+          {
+            "name": "nav_code",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            }
+          },
+          {
+            "name": "nav_visible",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "keyword",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 10,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "current_page": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/NavigationEntity"
+                      }
+                    },
+                    "first_page_url": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "from": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 1
+                    },
+                    "last_page_url": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "last_page": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "links": {
+                      "type": "array",
+                      "description": "Generated paginator links.",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "url": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "label": {
+                            "type": "string"
+                          },
+                          "active": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "url",
+                          "label",
+                          "active"
+                        ]
+                      }
+                    },
+                    "next_page_url": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "path": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "Base path for paginator generated URLs."
+                    },
+                    "per_page": {
+                      "type": "integer",
+                      "description": "Number of items shown per page.",
+                      "minimum": 0
+                    },
+                    "prev_page_url": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "to": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "description": "Number of the last item in the slice.",
+                      "minimum": 1
+                    },
+                    "total": {
+                      "type": "integer",
+                      "description": "Total number of items being paginated.",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "current_page",
+                    "data",
+                    "first_page_url",
+                    "from",
+                    "last_page_url",
+                    "last_page",
+                    "links",
+                    "next_page_url",
+                    "path",
+                    "per_page",
+                    "prev_page_url",
+                    "to",
+                    "total"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          }
+        }
+      }
+    },
+    "/app/nav/item/target": {
+      "get": {
+        "operationId": "ocms.nav.item.target",
+        "summary": "查询单个导航",
+        "tags": [
+          "Navigations"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NavigationEntity"
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          }
+        }
+      }
+    },
+    "/app/nav/item/del": {
+      "post": {
+        "operationId": "ocms.nav.item.del",
+        "summary": "删除导航",
+        "tags": [
+          "Navigations"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "deleted": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "deleted"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          }
+        }
+      }
+    },
+    "/app/new/class/new": {
+      "post": {
+        "operationId": "ocms.new.class.new",
+        "summary": "新增新闻分类",
+        "tags": [
+          "News"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "new_class_name": {
+                    "type": "string",
+                    "maxLength": 255
+                  },
+                  "new_class_order": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "new_affiliated_id": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "new_superior_id": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "oc_notes": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "oc_des": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "oc_taps": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "guid": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "new_class_name"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NewClassEntity"
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          }
+        }
+      }
+    },
+    "/app/new/class/set": {
+      "post": {
+        "operationId": "ocms.new.class.set",
+        "summary": "修改新闻分类",
+        "tags": [
+          "News"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "new_class_name": {
+                    "type": "string",
+                    "maxLength": 255
+                  },
+                  "new_class_order": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "new_affiliated_id": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "new_superior_id": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "oc_notes": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "oc_des": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "oc_taps": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "guid": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NewClassEntity"
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          }
+        }
+      }
+    },
+    "/app/new/class/get": {
+      "get": {
+        "operationId": "ocms.new.class.get",
+        "summary": "查询新闻分类（分页列表）",
+        "tags": [
+          "News"
+        ],
+        "parameters": [
+          {
+            "name": "new_affiliated_id",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "new_superior_id",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "keyword",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 10,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "current_page": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/NewClassEntity"
+                      }
+                    },
+                    "first_page_url": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "from": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 1
+                    },
+                    "last_page_url": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "last_page": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "links": {
+                      "type": "array",
+                      "description": "Generated paginator links.",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "url": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "label": {
+                            "type": "string"
+                          },
+                          "active": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "url",
+                          "label",
+                          "active"
+                        ]
+                      }
+                    },
+                    "next_page_url": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "path": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "Base path for paginator generated URLs."
+                    },
+                    "per_page": {
+                      "type": "integer",
+                      "description": "Number of items shown per page.",
+                      "minimum": 0
+                    },
+                    "prev_page_url": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "to": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "description": "Number of the last item in the slice.",
+                      "minimum": 1
+                    },
+                    "total": {
+                      "type": "integer",
+                      "description": "Total number of items being paginated.",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "current_page",
+                    "data",
+                    "first_page_url",
+                    "from",
+                    "last_page_url",
+                    "last_page",
+                    "links",
+                    "next_page_url",
+                    "path",
+                    "per_page",
+                    "prev_page_url",
+                    "to",
+                    "total"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          }
+        }
+      }
+    },
+    "/app/new/class/target": {
+      "get": {
+        "operationId": "ocms.new.class.target",
+        "summary": "查询单个新闻分类",
+        "tags": [
+          "News"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NewClassEntity"
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          }
+        }
+      }
+    },
+    "/app/new/class/del": {
+      "post": {
+        "operationId": "ocms.new.class.del",
+        "summary": "删除新闻分类",
+        "tags": [
+          "News"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "deleted": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "deleted"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          }
+        }
+      }
+    },
+    "/app/new/item/new": {
+      "post": {
+        "operationId": "ocms.new.item.new",
+        "summary": "新增新闻",
+        "tags": [
+          "News"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "new_title": {
+                    "type": "string",
+                    "maxLength": 255
+                  },
+                  "new_subtitle": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "new_summary": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "new_content": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "new_cover_image": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "new_class_id": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "new_article_type": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "new_source": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "new_source_url": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "new_userId": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "new_published_at": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "oc_notes": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "oc_des": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "oc_taps": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "guid": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "new_title"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NewEntity"
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          }
+        }
+      }
+    },
+    "/app/new/item/set": {
+      "post": {
+        "operationId": "ocms.new.item.set",
+        "summary": "修改新闻",
+        "tags": [
+          "News"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "new_title": {
+                    "type": "string",
+                    "maxLength": 255
+                  },
+                  "new_subtitle": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "new_summary": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "new_content": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "new_cover_image": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "new_class_id": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "new_article_type": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "new_source": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "new_source_url": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "new_userId": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "new_published_at": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "oc_notes": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "oc_des": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "oc_taps": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "guid": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NewEntity"
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          }
+        }
+      }
+    },
+    "/app/new/item/get": {
+      "get": {
+        "operationId": "ocms.new.item.get",
+        "summary": "查询新闻（分页列表）",
+        "tags": [
+          "News"
+        ],
+        "parameters": [
+          {
+            "name": "new_class_id",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "new_article_type",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            }
+          },
+          {
+            "name": "keyword",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 10,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "current_page": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/NewEntity"
+                      }
+                    },
+                    "first_page_url": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "from": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 1
+                    },
+                    "last_page_url": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "last_page": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "links": {
+                      "type": "array",
+                      "description": "Generated paginator links.",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "url": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "label": {
+                            "type": "string"
+                          },
+                          "active": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "url",
+                          "label",
+                          "active"
+                        ]
+                      }
+                    },
+                    "next_page_url": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "path": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "Base path for paginator generated URLs."
+                    },
+                    "per_page": {
+                      "type": "integer",
+                      "description": "Number of items shown per page.",
+                      "minimum": 0
+                    },
+                    "prev_page_url": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "to": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "description": "Number of the last item in the slice.",
+                      "minimum": 1
+                    },
+                    "total": {
+                      "type": "integer",
+                      "description": "Total number of items being paginated.",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "current_page",
+                    "data",
+                    "first_page_url",
+                    "from",
+                    "last_page_url",
+                    "last_page",
+                    "links",
+                    "next_page_url",
+                    "path",
+                    "per_page",
+                    "prev_page_url",
+                    "to",
+                    "total"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          }
+        }
+      }
+    },
+    "/app/new/item/target": {
+      "get": {
+        "operationId": "ocms.new.item.target",
+        "summary": "查询单条新闻（含所属分类与作者信息）",
+        "tags": [
+          "News"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NewEntity"
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          }
+        }
+      }
+    },
+    "/app/new/item/del": {
+      "post": {
+        "operationId": "ocms.new.item.del",
+        "summary": "删除新闻",
+        "tags": [
+          "News"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "deleted": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "deleted"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          }
+        }
+      }
+    },
+    "/app/user/new": {
+      "post": {
+        "operationId": "ocms.user.new",
+        "summary": "新增用户",
+        "tags": [
+          "Users"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "user_name": {
+                    "type": "string",
+                    "maxLength": 255
+                  },
+                  "user_code": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "nick_name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "password": {
+                    "type": "string",
+                    "maxLength": 1024
+                  },
+                  "usr_sex": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "date_birth": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date-time"
+                  },
+                  "usr_des": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "usr_taps": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "usr_personality": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "oc_notes": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "oc_des": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "oc_taps": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "guid": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "user_name",
+                  "password"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserEntity"
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          }
+        }
+      }
+    },
+    "/app/user/set": {
+      "post": {
+        "operationId": "ocms.user.set",
+        "summary": "修改用户",
+        "tags": [
+          "Users"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "user_name": {
+                    "type": "string",
+                    "maxLength": 255
+                  },
+                  "user_code": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "nick_name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "password": {
+                    "type": "string",
+                    "maxLength": 1024
+                  },
+                  "usr_sex": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "date_birth": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date-time"
+                  },
+                  "usr_des": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "usr_taps": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "usr_personality": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "oc_notes": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "oc_des": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "oc_taps": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "guid": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserEntity"
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          }
+        }
+      }
+    },
+    "/app/user/get": {
+      "get": {
+        "operationId": "ocms.user.get",
+        "summary": "查询用户（分页列表）",
+        "tags": [
+          "Users"
+        ],
+        "parameters": [
+          {
+            "name": "user_code",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            }
+          },
+          {
+            "name": "keyword",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 10,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "current_page": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/UserEntity"
+                      }
+                    },
+                    "first_page_url": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "from": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 1
+                    },
+                    "last_page_url": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "last_page": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "links": {
+                      "type": "array",
+                      "description": "Generated paginator links.",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "url": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "label": {
+                            "type": "string"
+                          },
+                          "active": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "url",
+                          "label",
+                          "active"
+                        ]
+                      }
+                    },
+                    "next_page_url": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "path": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "Base path for paginator generated URLs."
+                    },
+                    "per_page": {
+                      "type": "integer",
+                      "description": "Number of items shown per page.",
+                      "minimum": 0
+                    },
+                    "prev_page_url": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "to": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "description": "Number of the last item in the slice.",
+                      "minimum": 1
+                    },
+                    "total": {
+                      "type": "integer",
+                      "description": "Total number of items being paginated.",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "current_page",
+                    "data",
+                    "first_page_url",
+                    "from",
+                    "last_page_url",
+                    "last_page",
+                    "links",
+                    "next_page_url",
+                    "path",
+                    "per_page",
+                    "prev_page_url",
+                    "to",
+                    "total"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          }
+        }
+      }
+    },
+    "/app/user/target": {
+      "get": {
+        "operationId": "ocms.user.target",
+        "summary": "查询单个用户",
+        "tags": [
+          "Users"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserEntity"
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          }
+        }
+      }
+    },
+    "/app/user/del": {
+      "post": {
+        "operationId": "ocms.user.del",
+        "summary": "删除用户",
+        "tags": [
+          "Users"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "deleted": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "deleted"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ContentClassEntity": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "create_time": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "update_time": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "guid": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "oc_notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "oc_des": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "oc_taps": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "co_class_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "co_class_order": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "co_affiliated_id": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "co_superior_id": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "create_time",
+          "update_time",
+          "guid",
+          "oc_notes",
+          "oc_des",
+          "oc_taps",
+          "co_class_name",
+          "co_class_order",
+          "co_affiliated_id",
+          "co_superior_id"
+        ],
+        "title": "ContentClassEntity"
+      },
+      "ContentEntity": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "create_time": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "update_time": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "guid": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "oc_notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "oc_des": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "oc_taps": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "oc_title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "oc_subtitle": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "oc_summary": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "oc_content": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "oc_cover_image": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "oc_class_id": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "oc_article_type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "oc_source": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "oc_source_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "oc_userId": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "oc_published_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "create_time",
+          "update_time",
+          "guid",
+          "oc_notes",
+          "oc_des",
+          "oc_taps",
+          "oc_title",
+          "oc_subtitle",
+          "oc_summary",
+          "oc_content",
+          "oc_cover_image",
+          "oc_class_id",
+          "oc_article_type",
+          "oc_source",
+          "oc_source_url",
+          "oc_userId",
+          "oc_published_at"
+        ],
+        "title": "ContentEntity"
+      },
+      "NavigationClassEntity": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "create_time": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "update_time": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "guid": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "oc_notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "oc_des": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "oc_taps": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "nav_class_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "nav_affiliated_id": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "nav_superior_id": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "nav_order_nums": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "create_time",
+          "update_time",
+          "guid",
+          "oc_notes",
+          "oc_des",
+          "oc_taps",
+          "nav_class_name",
+          "nav_affiliated_id",
+          "nav_superior_id",
+          "nav_order_nums"
+        ],
+        "title": "NavigationClassEntity"
+      },
+      "NavigationEntity": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "create_time": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "update_time": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "guid": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "oc_notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "oc_des": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "oc_taps": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "nav_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "nav_icon": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "nav_code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "nav_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "nav_target": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "nav_order": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "nav_visible": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "create_time",
+          "update_time",
+          "guid",
+          "oc_notes",
+          "oc_des",
+          "oc_taps",
+          "nav_name",
+          "nav_icon",
+          "nav_code",
+          "nav_url",
+          "nav_target",
+          "nav_order",
+          "nav_visible"
+        ],
+        "title": "NavigationEntity"
+      },
+      "NewClassEntity": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "create_time": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "update_time": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "guid": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "oc_notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "oc_des": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "oc_taps": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "new_class_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "new_class_order": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "new_affiliated_id": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "new_superior_id": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "create_time",
+          "update_time",
+          "guid",
+          "oc_notes",
+          "oc_des",
+          "oc_taps",
+          "new_class_name",
+          "new_class_order",
+          "new_affiliated_id",
+          "new_superior_id"
+        ],
+        "title": "NewClassEntity"
+      },
+      "NewEntity": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "create_time": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "update_time": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "guid": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "oc_notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "oc_des": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "oc_taps": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "new_title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "new_subtitle": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "new_summary": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "new_content": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "new_cover_image": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "new_class_id": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "new_article_type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "new_source": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "new_source_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "new_userId": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "new_published_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "create_time",
+          "update_time",
+          "guid",
+          "oc_notes",
+          "oc_des",
+          "oc_taps",
+          "new_title",
+          "new_subtitle",
+          "new_summary",
+          "new_content",
+          "new_cover_image",
+          "new_class_id",
+          "new_article_type",
+          "new_source",
+          "new_source_url",
+          "new_userId",
+          "new_published_at"
+        ],
+        "title": "NewEntity"
+      },
+      "UserEntity": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "create_time": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "update_time": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "guid": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "oc_notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "oc_des": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "oc_taps": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "user_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "user_code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "nick_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "usr_sex": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "date_birth": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "usr_des": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "usr_taps": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "usr_personality": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "create_time",
+          "update_time",
+          "guid",
+          "oc_notes",
+          "oc_des",
+          "oc_taps",
+          "user_name",
+          "user_code",
+          "nick_name",
+          "usr_sex",
+          "date_birth",
+          "usr_des",
+          "usr_taps",
+          "usr_personality"
+        ],
+        "title": "UserEntity"
+      }
+    },
+    "responses": {
+      "ValidationException": {
+        "description": "Validation error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "message": {
+                  "type": "string",
+                  "description": "Errors overview."
+                },
+                "errors": {
+                  "type": "object",
+                  "description": "A detailed description of each field that failed validation.",
+                  "additionalProperties": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "required": [
+                "message",
+                "errors"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
