@@ -1,58 +1,95 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# ocmsapi
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+基于 Laravel 13 的内容管理系统接口服务，提供内容、新闻、导航、用户四个模块的 RESTful API，并内置 Scramble 自动生成的 OpenAPI 文档。
 
-## About Laravel
+## 功能模块
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+| 模块 | 路由前缀 | 说明 |
+| --- | --- | --- |
+| 内容 | `/api/app/content` | `class` 内容分类、`item` 文章内容 |
+| 新闻 | `/api/app/new` | `class` 新闻分类、`item` 新闻 |
+| 导航 | `/api/app/nav` | `class` 导航分类、`item` 导航 |
+| 用户 | `/api/app/user` | 用户增删改查 |
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 技术栈
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- PHP 8.3+ / Laravel 13
+- MySQL 8（本地库 `develop`）
+- Laravel Sanctum、Eloquent ORM
+- Pest（测试）、Laravel Pint（代码风格）
+- Scramble（OpenAPI 文档）、Laravel Boost（AI 辅助开发）
 
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## 快速开始
 
 ```bash
-composer require laravel/boost --dev
+# 1. 安装依赖
+composer install
+npm install
 
-php artisan boost:install
+# 2. 配置环境（按需修改 DB_* 为你的 MySQL 连接）
+copy .env.example .env
+php artisan key:generate
+
+# 3. 建表（新环境执行；已有 ocms.sql 建好的库请跳过）
+php artisan migrate
+
+# 4. 启动服务
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+开发环境默认配置：MySQL `127.0.0.1:3306/develop`，会话与缓存使用 `file` 驱动，无需依赖 `sessions`、`cache` 表。
 
-## Contributing
+## 目录结构
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```
+app/Http/Controllers/ocms/
+├── Common/        # 全局配置（AppConfig：加密算法与密钥等）
+├── Controllers/   # 接口入口，参数校验与响应输出
+├── Entity/        # Eloquent 实体，映射 os_* 数据表
+├── Router/        # AppRouter 路由注册，在 routes/api.php 中挂载
+├── Server/        # 业务逻辑与重复数据校验
+├── Sql/           # 数据库结构参考 ocms.sql
+└── Tools/         # 通用工具类（无损图片压缩等）
+```
 
-## Code of Conduct
+分层约定：`Router` 注册路由 → `Controllers` 校验入参 → `Server` 处理业务与查重 → `Entity` 读写数据表。
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## 接口约定
 
-## Security Vulnerabilities
+- 统一入口命名：`new`（新增）、`set`（修改）、`get`（查询）、`del`（删除）
+- 新增成功返回 `201`；参数校验失败或重复数据返回 `422`；记录不存在返回 `404`
+- 查询接口支持 `id`、分类 ID、`keyword` 关键字等过滤条件
+- 重复数据校验由 `Server` 层统一抛出 `ValidationException`，错误信息定位到具体字段
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## 接口文档
 
-## License
+- 在线文档：`/docs/api`（Stoplight Elements，可在线试调）
+- OpenAPI JSON：`/docs/api.json`
+- 导出到项目根目录 `api.json`：`php artisan scramble:export`
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+文档由 Scramble 依据路由、`$request->validate()` 规则与 Eloquent 实体自动生成，配置见 `config/scramble.php`；控制器方法的 PHPDoc 首行会作为接口摘要，新增接口时保持注释完整即可同步更新文档。
+
+## 密码传输约定
+
+- 算法：AES-256-GCM，密钥为 `AppConfig::PASSWORD_KEY`（base64 编码的 32 字节），前后端共享
+- 密文格式：`base64(iv 12 字节 + tag 16 字节 + 密文)`，按此顺序拼接
+- 服务端先解密成明文、校验长度，再用 `Hash::make()` 不可逆哈希存储，接口响应不返回 `password`
+- 更新用户时不传 `password` 则保留原密码
+
+## 数据与配置说明
+
+- 表结构参考 `app/Http/Controllers/ocms/Sql/ocms.sql`，对应迁移在 `database/migrations`
+- 若数据库已由 `ocms.sql` 建表且没有 `migrations` 记录，**不要**直接执行 `php artisan migrate`，否则会重复建表报错
+- 生产环境建议将 `AppConfig::PASSWORD_KEY` 改为从 `.env` 读取并定期轮换
+
+## 测试与代码风格
+
+```bash
+php artisan test            # 运行测试（sqlite 内存库，不影响 MySQL 数据）
+php artisan test --compact tests/Feature/OcmsApiTest.php
+vendor/bin/pint --dirty     # 提交前格式化改动的 PHP 文件
+```
+
+## 许可证
+
+本项目基于 [Laravel](https://laravel.com) 框架构建，遵循 MIT 许可证。

@@ -1,10 +1,32 @@
 <?php
 
+use App\Http\Controllers\ocms\Common\AppConfig;
 use App\Http\Controllers\ocms\Entity\ContentClassEntity;
 use App\Http\Controllers\ocms\Entity\ContentEntity;
+use App\Http\Controllers\ocms\Entity\UserEntity;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Hash;
 
 uses(RefreshDatabase::class);
+
+/**
+ * 按前端约定加密密码：base64(iv + tag + 密文)
+ */
+function ocmsEncryptPassword(string $plain): string
+{
+    $iv = random_bytes(12);
+    $tag = '';
+    $cipherText = openssl_encrypt(
+        $plain,
+        AppConfig::PASSWORD_CIPHER,
+        base64_decode(AppConfig::PASSWORD_KEY),
+        OPENSSL_RAW_DATA,
+        $iv,
+        $tag,
+    );
+
+    return base64_encode($iv.$tag.$cipherText);
+}
 
 test('新增内容分类成功并落库', function () {
     $response = $this->postJson('/api/app/content/class/new', [
@@ -103,4 +125,100 @@ test('可以按分类查询内容并删除', function () {
         ->assertJsonPath('deleted', true);
 
     expect(ContentEntity::query()->whereKey($content['id'])->exists())->toBeFalse();
+});
+
+test('新增用户会解密传输密码并加密存储且不返回密码字段', function () {
+    $response = $this->postJson('/api/app/user/new', [
+        'user_name' => 'admin',
+        'user_code' => 'U0001',
+        'nick_name' => '管理员',
+        'password' => ocmsEncryptPassword('secret123'),
+    ]);
+
+    $response->assertCreated()
+        ->assertJsonPath('user_name', 'admin')
+        ->assertJsonMissingPath('password');
+
+    $user = UserEntity::query()->where('user_name', 'admin')->firstOrFail();
+
+    expect($user->password)->not->toBe('secret123')
+        ->and(Hash::check('secret123', $user->password))->toBeTrue();
+});
+
+test('用户名与用户编码重复会被拒绝', function () {
+    $this->postJson('/api/app/user/new', [
+        'user_name' => 'admin',
+        'user_code' => 'U0001',
+        'password' => ocmsEncryptPassword('secret123'),
+    ])->assertCreated();
+
+    $this->postJson('/api/app/user/new', [
+        'user_name' => 'admin',
+        'user_code' => 'U0002',
+        'password' => ocmsEncryptPassword('secret123'),
+    ])->assertStatus(422)->assertJsonValidationErrors('user_name');
+
+    $this->postJson('/api/app/user/new', [
+        'user_name' => 'editor',
+        'user_code' => 'U0001',
+        'password' => ocmsEncryptPassword('secret123'),
+    ])->assertStatus(422)->assertJsonValidationErrors('user_code');
+});
+
+test('修改用户可更新密码且排除自身重名校验', function () {
+    $user = $this->postJson('/api/app/user/new', [
+        'user_name' => 'admin',
+        'password' => ocmsEncryptPassword('secret123'),
+    ])->assertCreated()->json();
+
+    $this->postJson('/api/app/user/set', ['id' => $user['id'], 'user_name' => 'admin', 'nick_name' => '管理员'])
+        ->assertOk()
+        ->assertJsonPath('nick_name', '管理员');
+
+    $this->postJson('/api/app/user/set', ['id' => $user['id'], 'password' => ocmsEncryptPassword('newsecret123')])->assertOk();
+
+    expect(Hash::check('newsecret123', UserEntity::query()->findOrFail($user['id'])->password))->toBeTrue();
+});
+
+test('密码密文非法或明文过短会被拒绝', function () {
+    $this->postJson('/api/app/user/new', [
+        'user_name' => 'admin',
+        'password' => 'plain-password',
+    ])->assertStatus(422)->assertJsonValidationErrors('password');
+
+    $this->postJson('/api/app/user/new', [
+        'user_name' => 'admin',
+        'password' => base64_encode(random_bytes(40)),
+    ])->assertStatus(422)->assertJsonValidationErrors('password');
+
+    $this->postJson('/api/app/user/new', [
+        'user_name' => 'admin',
+        'password' => ocmsEncryptPassword('123'),
+    ])->assertStatus(422)->assertJsonValidationErrors('password');
+
+    expect(UserEntity::query()->count())->toBe(0);
+});
+
+test('可以按关键字查询用户并删除', function () {
+    $user = $this->postJson('/api/app/user/new', [
+        'user_name' => 'admin',
+        'password' => ocmsEncryptPassword('secret123'),
+    ])->assertCreated()->json();
+
+    $this->postJson('/api/app/user/new', [
+        'user_name' => 'editor',
+        'nick_name' => '小编',
+        'password' => ocmsEncryptPassword('secret123'),
+    ])->assertCreated();
+
+    $this->getJson('/api/app/user/get?keyword='.urlencode('小编'))
+        ->assertOk()
+        ->assertJsonCount(1)
+        ->assertJsonPath('0.user_name', 'editor');
+
+    $this->postJson('/api/app/user/del', ['id' => $user['id']])
+        ->assertOk()
+        ->assertJsonPath('deleted', true);
+
+    expect(UserEntity::query()->whereKey($user['id'])->exists())->toBeFalse();
 });

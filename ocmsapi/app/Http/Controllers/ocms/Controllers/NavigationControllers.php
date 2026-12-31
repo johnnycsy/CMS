@@ -71,9 +71,14 @@ class NavigationControllers extends Controller
      */
     public function GetClass(Request $request): JsonResponse
     {
-        return response()->json($this->navigationServer->getClass(
-            $request->only(['id', 'nav_affiliated_id', 'nav_superior_id', 'keyword']),
-        ));
+        $filters = $request->validate([
+            'id' => ['sometimes', 'integer'],
+            'nav_affiliated_id' => ['sometimes', 'integer'],
+            'nav_superior_id' => ['sometimes', 'integer'],
+            'keyword' => ['sometimes', 'string', 'max:255'],
+        ]);
+
+        return response()->json($this->navigationServer->getClass($filters));
     }
 
     /**
@@ -141,9 +146,14 @@ class NavigationControllers extends Controller
      */
     public function GetNav(Request $request): JsonResponse
     {
-        return response()->json($this->navigationServer->getNav(
-            $request->only(['id', 'nav_code', 'nav_visible', 'keyword']),
-        ));
+        $filters = $request->validate([
+            'id' => ['sometimes', 'integer'],
+            'nav_code' => ['sometimes', 'string', 'max:255'],
+            'nav_visible' => ['sometimes', 'integer'],
+            'keyword' => ['sometimes', 'string', 'max:255'],
+        ]);
+
+        return response()->json($this->navigationServer->getNav($filters));
     }
 
     /**

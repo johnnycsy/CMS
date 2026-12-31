@@ -71,9 +71,14 @@ class ContentControllers extends Controller
      */
     public function GetClass(Request $request): JsonResponse
     {
-        return response()->json($this->contentServer->getClass(
-            $request->only(['id', 'co_affiliated_id', 'co_superior_id', 'keyword']),
-        ));
+        $filters = $request->validate([
+            'id' => ['sometimes', 'integer'],
+            'co_affiliated_id' => ['sometimes', 'integer'],
+            'co_superior_id' => ['sometimes', 'integer'],
+            'keyword' => ['sometimes', 'string', 'max:255'],
+        ]);
+
+        return response()->json($this->contentServer->getClass($filters));
     }
 
     /**
@@ -149,9 +154,14 @@ class ContentControllers extends Controller
      */
     public function GetContent(Request $request): JsonResponse
     {
-        return response()->json($this->contentServer->getContent(
-            $request->only(['id', 'oc_class_id', 'oc_article_type', 'keyword']),
-        ));
+        $filters = $request->validate([
+            'id' => ['sometimes', 'integer'],
+            'oc_class_id' => ['sometimes', 'integer'],
+            'oc_article_type' => ['sometimes', 'string', 'max:255'],
+            'keyword' => ['sometimes', 'string', 'max:255'],
+        ]);
+
+        return response()->json($this->contentServer->getContent($filters));
     }
 
     /**

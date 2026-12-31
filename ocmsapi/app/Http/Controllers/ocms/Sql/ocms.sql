@@ -11,7 +11,7 @@
  Target Server Version : 80413 (8.4.13)
  File Encoding         : 65001
 
- Date: 31/12/2026 10:04:42
+ Date: 31/12/2026 12:48:52
 */
 
 SET NAMES utf8mb4;
@@ -41,7 +41,7 @@ CREATE TABLE `os_content`  (
   `oc_userId` int NULL DEFAULT NULL COMMENT '作者ID',
   `oc_published_at` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL COMMENT '正式发布时间：部分情况下根据发布时间后才能查看',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci COMMENT = '文章/内容' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Table structure for os_content_class
@@ -60,7 +60,7 @@ CREATE TABLE `os_content_class`  (
   `co_affiliated_id` int NULL DEFAULT NULL COMMENT '所属顶级分类ID',
   `co_superior_id` int NULL DEFAULT NULL COMMENT '所属上级分类ID',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci COMMENT = '文章/内容分类' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 3 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci COMMENT = '文章/内容分类' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Table structure for os_navigation
@@ -82,7 +82,7 @@ CREATE TABLE `os_navigation`  (
   `nav_order` int NULL DEFAULT NULL COMMENT '显示顺序：正序：从小到大显示',
   `nav_visible` int NULL DEFAULT NULL COMMENT '是否显示',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci COMMENT = '导航' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Table structure for os_navigation_class
@@ -127,7 +127,7 @@ CREATE TABLE `os_new`  (
   `new_userId` int NULL DEFAULT NULL COMMENT '作者ID',
   `new_published_at` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL COMMENT '正式发布时间：部分情况下根据发布时间后才能查看',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci COMMENT = '新闻' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Table structure for os_new_class
@@ -146,7 +146,7 @@ CREATE TABLE `os_new_class`  (
   `new_affiliated_id` int NULL DEFAULT NULL COMMENT '所属顶级分类ID',
   `new_superior_id` int NULL DEFAULT NULL COMMENT '所属上级分类ID',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci COMMENT = '新闻分类' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Table structure for os_table
@@ -161,6 +161,30 @@ CREATE TABLE `os_table`  (
   `oc_des` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL COMMENT '系统描述',
   `oc_taps` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL COMMENT '系统标签',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci COMMENT = '系统基本结构' ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Table structure for os_user
+-- ----------------------------
+DROP TABLE IF EXISTS `os_user`;
+CREATE TABLE `os_user`  (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
+  `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
+  `guid` int NULL DEFAULT NULL COMMENT 'GUID',
+  `oc_notes` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL COMMENT '系统备注',
+  `oc_des` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL COMMENT '系统描述',
+  `oc_taps` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL COMMENT '系统标签',
+  `user_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL COMMENT '用户名/帐号',
+  `user_code` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL COMMENT '用户编码',
+  `nick_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL COMMENT '呢称',
+  `password` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL COMMENT '密码：加密后的',
+  `usr_sex` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL COMMENT '性别',
+  `date_birth` datetime NULL DEFAULT NULL COMMENT '出生年月',
+  `usr_des` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL COMMENT '描述',
+  `usr_taps` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL COMMENT '用户标签',
+  `usr_personality` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL COMMENT '个性/标语',
+  PRIMARY KEY (`id`) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci COMMENT = '用户帐号' ROW_FORMAT = Dynamic;
 
 SET FOREIGN_KEY_CHECKS = 1;

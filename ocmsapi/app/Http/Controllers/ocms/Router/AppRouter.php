@@ -13,12 +13,13 @@ namespace App\Http\Controllers\ocms\Router;
 use App\Http\Controllers\ocms\Controllers\ContentControllers;
 use App\Http\Controllers\ocms\Controllers\NavigationControllers;
 use App\Http\Controllers\ocms\Controllers\NewControllers;
+use App\Http\Controllers\ocms\Controllers\UserControllers;
 use Illuminate\Support\Facades\Route;
 
 /**
  * ocms 接口路由
  *
- * 分类统一走 class 前缀，业务数据统一走 item 前缀
+ * 分类统一走 class 前缀，业务数据统一走 item 前缀，用户统一走 user 前缀
  */
 class AppRouter
 {
@@ -28,6 +29,7 @@ class AppRouter
             $this->NewInfo();
             $this->NavigationInit();
             $this->ContentInit();
+            $this->UserInit();
         });
     }
 
@@ -94,6 +96,19 @@ class AppRouter
                 Route::get('get', 'GetContent')->name('ocms.content.item.get');
                 Route::post('del', 'DelContent')->name('ocms.content.item.del');
             });
+        });
+    }
+
+    /**
+     * 用户路由
+     */
+    public function UserInit(): void
+    {
+        Route::prefix('user')->controller(UserControllers::class)->group(function () {
+            Route::post('new', 'NewUser')->name('ocms.user.new');
+            Route::post('set', 'SetUser')->name('ocms.user.set');
+            Route::get('get', 'GetUser')->name('ocms.user.get');
+            Route::post('del', 'DelUser')->name('ocms.user.del');
         });
     }
 }

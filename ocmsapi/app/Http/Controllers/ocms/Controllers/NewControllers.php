@@ -71,9 +71,14 @@ class NewControllers extends Controller
      */
     public function GetClass(Request $request): JsonResponse
     {
-        return response()->json($this->newServer->getClass(
-            $request->only(['id', 'new_affiliated_id', 'new_superior_id', 'keyword']),
-        ));
+        $filters = $request->validate([
+            'id' => ['sometimes', 'integer'],
+            'new_affiliated_id' => ['sometimes', 'integer'],
+            'new_superior_id' => ['sometimes', 'integer'],
+            'keyword' => ['sometimes', 'string', 'max:255'],
+        ]);
+
+        return response()->json($this->newServer->getClass($filters));
     }
 
     /**
@@ -149,9 +154,14 @@ class NewControllers extends Controller
      */
     public function GetInfo(Request $request): JsonResponse
     {
-        return response()->json($this->newServer->getInfo(
-            $request->only(['id', 'new_class_id', 'new_article_type', 'keyword']),
-        ));
+        $filters = $request->validate([
+            'id' => ['sometimes', 'integer'],
+            'new_class_id' => ['sometimes', 'integer'],
+            'new_article_type' => ['sometimes', 'string', 'max:255'],
+            'keyword' => ['sometimes', 'string', 'max:255'],
+        ]);
+
+        return response()->json($this->newServer->getInfo($filters));
     }
 
     /**
