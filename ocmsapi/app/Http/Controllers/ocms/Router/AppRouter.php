@@ -1,0 +1,99 @@
+<?php
+
+/**
+ * File Name: AppRouter.php
+ * Project Name: ocmsapi
+ * Author: johnny
+ * Created Date: 2026/12/31
+ * Description: ocms 路由注册
+ */
+
+namespace App\Http\Controllers\ocms\Router;
+
+use App\Http\Controllers\ocms\Controllers\ContentControllers;
+use App\Http\Controllers\ocms\Controllers\NavigationControllers;
+use App\Http\Controllers\ocms\Controllers\NewControllers;
+use Illuminate\Support\Facades\Route;
+
+/**
+ * ocms 接口路由
+ *
+ * 分类统一走 class 前缀，业务数据统一走 item 前缀
+ */
+class AppRouter
+{
+    public function __construct()
+    {
+        Route::prefix('app')->group(function () {
+            $this->NewInfo();
+            $this->NavigationInit();
+            $this->ContentInit();
+        });
+    }
+
+    /**
+     * 新闻路由
+     */
+    public function NewInfo(): void
+    {
+        Route::prefix('new')->controller(NewControllers::class)->group(function () {
+            Route::prefix('class')->group(function () {
+                Route::post('new', 'NewClass')->name('ocms.new.class.new');
+                Route::post('set', 'SetClass')->name('ocms.new.class.set');
+                Route::get('get', 'GetClass')->name('ocms.new.class.get');
+                Route::post('del', 'DelClass')->name('ocms.new.class.del');
+            });
+
+            Route::prefix('item')->group(function () {
+                Route::post('new', 'NewInfo')->name('ocms.new.item.new');
+                Route::post('set', 'SetInfo')->name('ocms.new.item.set');
+                Route::get('get', 'GetInfo')->name('ocms.new.item.get');
+                Route::post('del', 'DelInfo')->name('ocms.new.item.del');
+            });
+        });
+    }
+
+    /**
+     * 导航路由
+     */
+    public function NavigationInit(): void
+    {
+        Route::prefix('nav')->controller(NavigationControllers::class)->group(function () {
+            Route::prefix('class')->group(function () {
+                Route::post('new', 'NewClass')->name('ocms.nav.class.new');
+                Route::post('set', 'SetClass')->name('ocms.nav.class.set');
+                Route::get('get', 'GetClass')->name('ocms.nav.class.get');
+                Route::post('del', 'DelClass')->name('ocms.nav.class.del');
+            });
+
+            Route::prefix('item')->group(function () {
+                Route::post('new', 'NewNav')->name('ocms.nav.item.new');
+                Route::post('set', 'SetNav')->name('ocms.nav.item.set');
+                Route::get('get', 'GetNav')->name('ocms.nav.item.get');
+                Route::post('del', 'DelNav')->name('ocms.nav.item.del');
+            });
+        });
+    }
+
+    /**
+     * 内容路由
+     */
+    public function ContentInit(): void
+    {
+        Route::prefix('content')->controller(ContentControllers::class)->group(function () {
+            Route::prefix('class')->group(function () {
+                Route::post('new', 'NewClass')->name('ocms.content.class.new');
+                Route::post('set', 'SetClass')->name('ocms.content.class.set');
+                Route::get('get', 'GetClass')->name('ocms.content.class.get');
+                Route::post('del', 'DelClass')->name('ocms.content.class.del');
+            });
+
+            Route::prefix('item')->group(function () {
+                Route::post('new', 'NewContent')->name('ocms.content.item.new');
+                Route::post('set', 'SetContent')->name('ocms.content.item.set');
+                Route::get('get', 'GetContent')->name('ocms.content.item.get');
+                Route::post('del', 'DelContent')->name('ocms.content.item.del');
+            });
+        });
+    }
+}
